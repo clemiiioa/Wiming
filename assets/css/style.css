@@ -65,3 +65,9 @@ main {
 #pack {
   width: 30%;
 }
+
+.back-img {
+  width: 220px;
+  height: 320px;
+  cursor: pointer;
+}
