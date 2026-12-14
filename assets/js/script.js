@@ -1,1 +1,1 @@
-import { WIMING_COMPONENTS } from "./dictionary";
+import { wimingComponents } from "./dictionary.js";

@@ -1,4 +1,4 @@
-export const WIMING_COMPONENTS = {
+export const wimingComponents = {
   common: {
     "Intel Celeron N4020": [
       350,
