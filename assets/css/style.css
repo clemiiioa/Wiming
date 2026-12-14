@@ -1,0 +1,67 @@
+:root {
+  /* Rarities colors */
+  --legendary: #ffd015;
+  --epic: #ff43d3;
+  --rare: #0d8af5;
+  --Uncommon: #1de06e;
+  --common: #dededc;
+
+  /* colors */
+  --light-black: #0f1620;
+  --grey: #536473;
+  --white: #f2f2f2;
+  --dark-blue: #020b26;
+  --light-blue: #244673;
+  --very-light-blue: #8bc3d9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: var(--light-black);
+  height: 100vh;
+  width: 100vw;
+}
+
+.home-section h1 {
+  color: var(--white);
+}
+
+.pack-section.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.card {
+  background-color: blue;
+  width: 220px;
+  height: 320px;
+  color: var(--white);
+  padding: 15px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.active {
+  display: block;
+}
+
+.hidden {
+  display: none;
+}
+
+#pack {
+  width: 30%;
+}
