@@ -32,8 +32,18 @@ main {
   width: 100vw;
 }
 
+.home-section {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
 .home-section h1 {
   color: var(--white);
+}
+
+.home-section h2 {
+  color: var(--grey);
 }
 
 .pack-section.active {
@@ -45,13 +55,74 @@ main {
 }
 
 .card {
-  background-color: blue;
-  width: 220px;
-  height: 320px;
-  color: var(--white);
-  padding: 15px;
-  border-radius: 10px;
-  cursor: pointer;
+  width: 280px;
+  height: 440px;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: sans-serif;
+  background-color: var(--common);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card.hidden {
+  display: none;
+}
+
+.card-img {
+  height: 44%;
+  background-color: #9e9e9e;
+  background-size: cover;
+  background-position: center;
+  padding: 14px;
+  position: relative;
+}
+
+.card-content {
+  height: 56%;
+  padding: 16px 14px 12px 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: #111;
+}
+
+.card-p {
+  font-size: 0.9rem;
+  color: #333;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.card-stats {
+  margin-top: auto;
+  border-top: 2px solid #000;
+  padding-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-stats-atk,
+.card-stats-dfs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.card-stats-atk {
+  color: #e6194b;
+}
+
+.card-stats-dfs {
+  color: #2b6cb0;
 }
 
 .active {
@@ -67,7 +138,26 @@ main {
 }
 
 .back-img {
-  width: 220px;
-  height: 320px;
-  cursor: pointer;
+  width: 15%;
+  height: 30%;
+}
+
+.card.common .card-content {
+  background-color: var(--common);
+}
+
+.card.Uncommon .card-content {
+  background-color: var(--Uncommon);
+}
+
+.card.rare .card-content {
+  background-color: var(--rare);
+}
+
+.card.epic .card-content {
+  background-color: var(--epic);
+}
+
+.card.legendary .card-content {
+  background-color: var(--legendary);
 }

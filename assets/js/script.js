@@ -17,7 +17,7 @@ const backImg = {
 const rollRarity = () => {
   const random = Math.random();
 
-  if (random < 1.02) return "legendary"; // 2%
+  if (random < 0.02) return "legendary"; // 2%
   if (random < 0.07) return "epic"; // 5%
   if (random < 0.2) return "rare"; // 13%
   if (random < 0.45) return "Uncommon"; // 25%
@@ -58,26 +58,24 @@ pack.addEventListener("click", () => {
 });
 
 backCards.forEach((backCard, index) => {
-  backCard.addEventListener(
-    "click",
-    () => {
-      const rarity = backCard.dataset.rarity;
-      const result = rollComponentFromRarity(rarity);
+  backCard.addEventListener("click", () => {
+    const rarity = backCard.dataset.rarity;
+    const result = rollComponentFromRarity(rarity);
+    const card = cards[index];
 
-      const card = cards[index];
-      card.querySelector(".card-title").textContent = result.name;
-      card.querySelector(".card-p").textContent = result.description;
-      card.querySelector(".card-stats-atk").textContent = `ATK : ${result.atk}`;
-      card.querySelector(".card-stats-dfs").textContent = `DFS : ${result.dfs}`;
-      card.querySelector(".card-img").innerHTML =
-        `<img src="${result.image}" alt="${result.name}">`;
+    card.classList.add(rarity);
 
-      backCard.classList.remove("active");
-      backCard.classList.add("hidden");
+    card.querySelector(".card-title").textContent = result.name;
+    card.querySelector(".card-p").textContent = result.description;
+    card.querySelector(".card-stats-atk").textContent = `ATK : ${result.atk}`;
+    card.querySelector(".card-stats-dfs").textContent = `DFS : ${result.dfs}`;
+    card.querySelector(".card-img").innerHTML =
+      `<img src="${result.image}" alt="${result.name}">`;
 
-      card.classList.remove("hidden");
-      card.classList.add("active");
-    },
-    { once: true },
-  );
+    backCard.classList.remove("active");
+    backCard.classList.add("hidden");
+
+    card.classList.remove("hidden");
+    card.classList.add("active");
+  });
 });
