@@ -55,74 +55,126 @@ main {
 }
 
 .card {
-  width: 280px;
-  height: 440px;
-  border-radius: 16px;
+  position: relative;
+  width: 15%;
+  height: 30%;
+  border-radius: 30px;
+  background-color: var(--dark-blue);
+  border: 5px solid var(--epic);
+  box-shadow: 0 0 19px 4px rgba(15, 22, 32, 0.5) inset;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  color: var(--white);
+  text-align: center;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  font-family: sans-serif;
-  background-color: var(--common);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .card.hidden {
   display: none;
 }
 
-.card-img {
-  height: 44%;
-  background-color: #9e9e9e;
-  background-size: cover;
-  background-position: center;
-  padding: 14px;
-  position: relative;
-}
-
-.card-content {
-  height: 56%;
-  padding: 16px 14px 12px 14px;
+.card .card-badge {
+  position: absolute;
+  top: 40px;
+  left: 45px;
+  z-index: 3;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  height: 110px;
+  border-radius: 30px;
+  background-color: var(--light-black);
+  border: 2px solid var(--epic);
+  box-shadow:
+    0 0 6px 5px rgba(15, 22, 32, 0.35),
+    0 0 10px 8px rgba(2, 11, 38, 0.6) inset;
+  box-sizing: border-box;
+  font-size: 48px;
+  color: var(--epic);
 }
 
-.card-title {
-  font-size: 1.2rem;
-  margin-bottom: 8px;
-  color: #111;
+.card .card-img {
+  position: relative;
+  width: 605px;
+  max-width: calc(100% - 50px);
+  height: 504px;
+  margin: 25px auto 0;
+  border-radius: 20px;
+  border: 3px solid var(--epic);
+  background-color: var(--grey);
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
-.card-p {
-  font-size: 0.9rem;
-  color: #333;
-  line-height: 1.4;
+.card .card-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 17px;
+  object-fit: cover;
+}
+
+.card .card-content {
+  position: relative;
+  width: 605px;
+  max-width: calc(100% - 50px);
+  height: 369px;
+  margin: 18px auto 0;
+  padding: 24px;
+  border-radius: 20px;
+  border: 3px solid var(--light-blue);
+  background:
+    linear-gradient(
+      180deg,
+      var(--light-black),
+      var(--dark-blue) 50%,
+      var(--light-black)
+    ),
+    linear-gradient(var(--grey), var(--grey));
+  box-sizing: border-box;
   text-align: left;
 }
+.card .card-content .card-title {
+  margin: 0 0 12px;
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--very-light-blue);
+}
 
-.card-stats {
-  margin-top: auto;
-  border-top: 2px solid #000;
-  padding-top: 8px;
+.card .card-content .card-p {
+  margin: 0;
+  font-size: 28px;
+  line-height: 36px;
+  color: var(--white);
+}
+
+.card .card-content .card-stats {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -67px;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
+  padding: 0 2px;
 }
 
-.card-stats-atk,
-.card-stats-dfs {
+.card .card-content .card-stats .card-stats-atk,
+.card .card-content .card-stats .card-stats-dfs {
+  margin: 0;
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-weight: bold;
-  font-size: 0.95rem;
+  gap: 10px;
+  font-size: 24px;
+  color: var(--white);
 }
 
-.card-stats-atk {
-  color: #e6194b;
-}
-
-.card-stats-dfs {
-  color: #2b6cb0;
+.card .card-content .card-stats img {
+  width: 50px;
+  height: 50px;
+  display: block;
 }
 
 .active {

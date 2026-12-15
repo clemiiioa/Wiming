@@ -79,3 +79,4 @@ backCards.forEach((backCard, index) => {
     card.classList.add("active");
   });
 });
+
