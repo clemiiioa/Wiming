@@ -35,6 +35,7 @@ main {
   display: flex;
   flex-direction: column;
   gap: 50px;
+  align-items: center;
 }
 
 .home-section h1 {
@@ -58,6 +59,12 @@ main {
   width: var(--card-width);
   aspect-ratio: 5 / 8;
   flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.3s ease-in-out;
+}
+
+.back-img:hover {
+  scale: 1.05;
 }
 
 .card {
@@ -180,12 +187,9 @@ main {
   object-fit: contain;
 }
 
-.active {
-  display: block;
-}
-
 #pack {
-  width: 30%;
+  width: 40%;
+  cursor: pointer;
 }
 
 /* Couleurs par rareté */
