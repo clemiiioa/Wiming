@@ -8,7 +8,7 @@ const pack = document.querySelector("#pack");
 
 const backImg = {
   common: "./assets/img/back-common.png",
-  Uncommon: "./assets/img/back-uncommon.png",
+  uncommon: "./assets/img/back-uncommon.png",
   rare: "./assets/img/back-rare.png",
   epic: "./assets/img/back-epic.png",
   legendary: "./assets/img/back-legendary.png",
@@ -20,7 +20,7 @@ const rollRarity = () => {
   if (random < 0.02) return "legendary"; // 2%
   if (random < 0.07) return "epic"; // 5%
   if (random < 0.2) return "rare"; // 13%
-  if (random < 0.45) return "Uncommon"; // 25%
+  if (random < 0.45) return "uncommon"; // 25%
   return "common"; // 55%
 };
 
@@ -67,8 +67,8 @@ backCards.forEach((backCard, index) => {
 
     card.querySelector(".card-title").textContent = result.name;
     card.querySelector(".card-p").textContent = result.description;
-    card.querySelector(".card-stats-atk").textContent = `ATK : ${result.atk}`;
-    card.querySelector(".card-stats-dfs").textContent = `DFS : ${result.dfs}`;
+    card.querySelector(".card-stats-atk span").textContent = `${result.atk}`;
+    card.querySelector(".card-stats-dfs span").textContent = `${result.dfs}`;
     card.querySelector(".card-img").innerHTML =
       `<img src="${result.image}" alt="${result.name}">`;
 
@@ -79,4 +79,3 @@ backCards.forEach((backCard, index) => {
     card.classList.add("active");
   });
 });
-

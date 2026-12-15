@@ -415,7 +415,7 @@ export const wimingComponents = {
       ".assets/img/cpu.png",
     ],
   },
-  Uncommon: {
+  uncommon: {
     "AMD Ryzen 5 3600": [
       2650,
       2500,
