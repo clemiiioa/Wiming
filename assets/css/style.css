@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
 :root {
   --legendary: #c0a138;
   --epic: #b538c0;
@@ -16,6 +19,11 @@
   --bg-section: #233252;
   --bg-icon: #b3cada;
   --card-width: clamp(200px, 16vw, 280px);
+
+  --font-family-gabarito: "Gabarito", sans-serif;
+  --font-family-inter: "Inter", sans-serif;
+
+  --font-size-title:
 }
 
 * {
@@ -24,8 +32,13 @@
   box-sizing: border-box;
 }
 
+html{
+  scroll-behavior: smooth;
+}
+
 body {
-  min-height: 100vh;
+  font-family: var(--font-family-gabarito);
+  height: 100vh;
   display: flex;
   flex-direction: column;
   background-image: url("/assets/img/background.png");
@@ -254,10 +267,11 @@ main {
 #pack {
   width: 40%;
   cursor: pointer;
+  transition: transform ease-in-out 0.2s;
 }
 
 #pack:hover {
-  transform: scale(1.05);
+  transform: translateY(-5px);
 }
 
 #save-button {
@@ -338,171 +352,116 @@ main {
   color: var(--common);
 }
 
-.card.common .card-content {
-  background:
-    linear-gradient(
-      180deg,
-      #565656 0.02%,
-      rgba(47, 41, 46, 0.94) 50%,
-      #4a4a4a 99.98%
-    ),
-    #d9d9d9;
+.collection:hover, .pack:hover, .shop:hover{
+  background-color: var(--light-blue)
 }
 
-.card.uncommon .card-content {
-  background:
-    linear-gradient(
-      180deg,
-      #012103 0.02%,
-      rgba(1, 50, 3, 0.94) 50%,
-      #022101 99.98%
-    ),
-    #d9d9d9;
+.active-page{
+  background-color: var(--bg-collection);
 }
 
-.card.rare .card-content {
-  background:
-    linear-gradient(
-      180deg,
-      #010821 0.02%,
-      rgba(1, 8, 50, 0.94) 50%,
-      #010821 99.98%
-    ),
-    #d9d9d9;
+h1{
+  font-size: 50px;
+}
+h2{
+  font-size: 20px;
+  font-family: var(--font-family-inter);
 }
 
-.card.epic .card-content {
-  background:
-    linear-gradient(
-      180deg,
-      #1d0121 0.02%,
-      rgba(50, 1, 44, 0.94) 50%,
-      #1d0121 99.98%
-    ),
-    #d9d9d9;
+.proba-main{
+  color: var(--white);
+  background-color: var(--bg-section);
+  border-radius: 32px;
+  border: 2px solid var(--grey);
+  
 }
 
-.card.legendary .card-content {
-  background:
-    linear-gradient(
-      180deg,
-      #211d01 0.02%,
-      rgba(50, 45, 1, 0.94) 50%,
-      #211d01 99.98%
-    ),
-    #d9d9d9;
+.proba-title{
+  color: var(--bg-icon);
+  font-weight: 400;
 }
 
-.card.common .card-content {
-  color: var(--common);
-  border: 2px solid var(--common);
-}
-
-.card.uncommon .card-content {
-  color: var(--uncommon);
-  border: 2px solid var(--uncommon);
-}
-
-.card.rare .card-content {
-  color: var(--rare);
-  border: 2px solid var(--rare);
-}
-
-.card.epic .card-content {
-  color: var(--epic);
-  border: 2px solid var(--epic);
-}
-
-.card.legendary .card-content {
-  color: var(--legendary);
-  border: 2px solid var(--legendary);
-}
-
-.card.common .card-title {
-  color: var(--legendary);
-}
-
-.card.common .card-title {
-  color: var(--epic);
-}
-
-.card.common .card-title {
-  color: var(--rare);
-}
-
-.card.common .card-title {
-  color: var(--uncommon);
-}
-
-.card.common .card-title {
-  color: var(--common);
-}
-
-.card.common {
-  background:
-    linear-gradient(
-      180deg,
-      #565656 0.02%,
-      rgba(47, 41, 46, 0.94) 50%,
-      #4a4a4a 99.98%
-    ),
-    #d9d9d9;
-}
-
-.card.uncommon {
-  background:
-    linear-gradient(
-      180deg,
-      #012103 0.02%,
-      rgba(1, 50, 3, 0.94) 50%,
-      #022101 99.98%
-    ),
-    #d9d9d9;
-}
-
-.card.rare {
-  background:
-    linear-gradient(
-      180deg,
-      #010821 0.02%,
-      rgba(1, 8, 50, 0.94) 50%,
-      #010821 99.98%
-    ),
-    #d9d9d9;
-}
-
-.card.epic {
-  background:
-    linear-gradient(
-      180deg,
-      #1d0121 0.02%,
-      rgba(50, 1, 44, 0.94) 50%,
-      #1d0121 99.98%
-    ),
-    #d9d9d9;
-}
-
-.card.legendary {
-  background:
-    linear-gradient(
-      180deg,
-      #211d01 0.02%,
-      rgba(50, 45, 1, 0.94) 50%,
-      #211d01 99.98%
-    ),
-    #d9d9d9;
-}
-
-.inventory-stats {
-  width: 30%;
-}
-
-.inventory {
-  margin-top: 5%;
-  width: 70%;
+.proba-title-parent{
   display: flex;
-  gap: 5%;
-  flex-wrap: wrap;
-  padding-right: 15%;
-  justify-content: right;
+  gap: 15px;
+  background-color: var(--bg-collection);
+  padding: 10px;
+  padding-left: 40px;
+  padding-right: 40px;
+  border-radius: 30px 30px 0px 0px;
+  border-bottom: 2px solid var(--grey);
+}
+
+.rarity-parent{
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.commun{
+  width: 100%;
+  padding: 15px;
+  padding-top: 40px;
+}
+
+.peu-commun{
+  width: 100%;
+  padding: 15px;
+}
+
+.rare{
+  width: 100%;
+  padding: 15px;
+}
+
+.epique{
+  width: 100%;
+  padding: 15px;
+}
+
+.legendaire{
+  width: 100%;
+  padding: 15px;
+  padding-bottom: 40px;
+}
+
+.title-pourcentage{
+  display: flex;
+  justify-content: space-between;
+}
+
+#pourcentage-commun{
+  background-color: var(--grey);
+  padding: 3px 13px 3px 13px;
+  border-radius: 15px;
+}
+
+.bar-commun{
+  background-color: var(--grey);
+  width: 55%;
+  height: 4px;
+}
+
+.bar-peu-commun{
+  background-color: var(--uncommon);
+  width: 25%;
+  height: 4px;
+}
+
+.bar-rare{
+  background-color: var(--rare);
+  width: 12%;
+  height: 4px;
+}
+
+.bar-epique{
+  background-color: var(--epic);
+  width: 6%;
+  height: 4px;
+}
+
+.bar-legendaire{
+  background-color: var(--legendary);
+  width: 2%;
+  height: 4px;
 }

@@ -11,11 +11,9 @@
     <header class="active">
       <nav>
         <ul>
-          <a href="inventory.html"
-            ><img src="./assets/img/collection.svg" />Collection</a
-          >
-          <a href="index.html"><img src="./assets/img/pack.svg" />Packs</a>
-          <a href="shop.html"><img src="./assets/img/shop.svg" /> Boutique</a>
+          <a class="collection"><img src="./assets/img/collection.svg" />Collection</a>
+          <a class="pack active-page"><img src="./assets/img/pack.svg" />Packs</a>
+          <a class="shop"><img src="./assets/img/shop.svg" /> Boutique</a>
         </ul>
       </nav>
     </header>
@@ -102,6 +100,49 @@
         </div>
         <img class="back-img active" src="" alt="Dos de carte" />
         <button id="save-button">Continuer</button>
+      </section>
+      <section class="proba-main">
+        <div class="proba-title-parent">
+          <img src="./assets/img/query_stats.svg" alt="">
+          <h2 class="proba-title">PROBABILITES D'OBTENTION</h2>
+        </div>
+        <div class="rarity-parent">
+          <div class="commun">
+            <div class="title-pourcentage">
+              <p class="title-rarity">Commun</p>
+              <p class="pourcentage-rarity" id="pourcentage-commun">55%</p>
+            </div>
+            <p class="bar-commun"></p>
+          </div>
+          <div class="peu-commun">
+            <div class="title-pourcentage">
+              <p class="title-rarity">Peu commun</p>
+              <p class="pourcentage-rarity" id="pourcentage-peu-commun">25%</p>
+            </div>
+            <p class="bar-peu-commun"></p>
+          </div>
+          <div class="rare">
+            <div class="title-pourcentage">
+              <p class="title-rarity">Rare</p>
+              <p class="pourcentage-rarity" id="pourcentage-rare">12%</p>
+            </div>
+            <p class="bar-rare"></p>
+          </div>
+          <div class="epique">
+            <div class="title-pourcentage">
+              <p class="title-rarity">Epique</p>
+              <p class="pourcentage-rarity" id="pourcentage-epique">6%</p>
+            </div>
+            <p class="bar-epique"></p>
+          </div>
+          <div class="legendaire">
+            <div class="title-pourcentage">
+              <p class="title-rarity">Légendaire</p>
+              <p class="pourcentage-rarity" id="pourcentage-legendaire">2%</p>
+            </div>
+            <p class="bar-legendaire"></p>
+          </div>
+        </div>
       </section>
     </main>
     <footer></footer>
