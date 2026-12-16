@@ -6,6 +6,8 @@ const homeSection = document.querySelector(".home-section");
 const header = document.querySelector("header");
 const packSection = document.querySelector(".pack-section");
 const pack = document.querySelector("#pack");
+const saveCards = document.querySelector("#save-button");
+const inventoryZone = document.querySelector(".inventaire");
 
 const backImg = {
   common: "./assets/img/back-common.png",
@@ -14,6 +16,8 @@ const backImg = {
   epic: "./assets/img/back-epic.png",
   legendary: "./assets/img/back-legendary.png",
 };
+
+let packCards = [];
 
 const rollRarity = () => {
   const random = Math.random();
@@ -43,23 +47,45 @@ const rollComponentFromRarity = (rarity) => {
   };
 };
 
-pack.addEventListener("click", () => {
-  homeSection.classList.remove("active");
-  homeSection.classList.add("hidden");
+const afficherInventaire = () => {
+  if (!inventoryZone) return;
 
-  header.classList.remove("active");
-  header.classList.add("hidden");
+  const mycards = JSON.parse(localStorage.getItem("mycards")) || [];
+  inventoryZone.innerHTML = "";
 
-  packSection.classList.remove("hidden");
-  packSection.classList.add("active");
-
-  backCards.forEach((backCard) => {
-    const rarity = rollRarity();
-
-    backCard.src = backImg[rarity];
-    backCard.dataset.rarity = rarity;
+  mycards.forEach((carte) => {
+    inventoryZone.innerHTML += `
+      <div class="card ${carte.rarity}">
+        <h3>${carte.name}</h3>
+        <img src="${carte.image}" alt="${carte.name}">
+        <p>${carte.description}</p>
+        <p>ATK: ${carte.atk} | DFS: ${carte.dfs}</p>
+      </div>
+    `;
   });
-});
+};
+
+if (pack) {
+  pack.addEventListener("click", () => {
+    homeSection.classList.remove("active");
+    homeSection.classList.add("hidden");
+
+    header.classList.remove("active");
+    header.classList.add("hidden");
+
+    packSection.classList.remove("hidden");
+    packSection.classList.add("active");
+
+    packCards = [];
+
+    backCards.forEach((backCard) => {
+      const rarity = rollRarity();
+
+      backCard.src = backImg[rarity];
+      backCard.dataset.rarity = rarity;
+    });
+  });
+}
 
 backCards.forEach((backCard, index) => {
   backCard.addEventListener("click", () => {
@@ -67,9 +93,7 @@ backCards.forEach((backCard, index) => {
     const result = rollComponentFromRarity(rarity);
     const card = cards[index];
 
-    const inventory = JSON.parse(localStorage.getItem("mycards")) || [];
-    inventory.push(result);
-    localStorage.setItem("mycards", JSON.stringify(inventory));
+    packCards.push(result);
 
     card.classList.add(rarity);
 
@@ -88,17 +112,16 @@ backCards.forEach((backCard, index) => {
   });
 });
 
-const zoneInventaire = document.querySelector(".inventaire");
+if (saveCards) {
+  saveCards.addEventListener("click", () => {
+    const inventory = JSON.parse(localStorage.getItem("mycards")) || [];
+    inventory.push(...packCards);
+    localStorage.setItem("mycards", JSON.stringify(inventory));
+    window.location.reload();
 
-const mycards = JSON.parse(localStorage.getItem("mycards")) || [];
+    packCards = [];
+    afficherInventaire();
+  });
+}
 
-mycards.forEach((carte) => {
-  zoneInventaire.innerHTML += `
-    <div class="card ${carte.rarity}">
-      <h3>${carte.name}</h3>
-      <img src="${carte.image}" alt="${carte.name}">
-      <p>${carte.description}</p>
-      <p>ATK: ${carte.atk} | DFS: ${carte.dfs}</p>
-    </div>
-  `;
-});
+afficherInventaire();
