@@ -67,6 +67,10 @@ backCards.forEach((backCard, index) => {
     const result = rollComponentFromRarity(rarity);
     const card = cards[index];
 
+    const inventory = JSON.parse(localStorage.getItem("mycards")) || [];
+    inventory.push(result);
+    localStorage.setItem("mycards", JSON.stringify(inventory));
+
     card.classList.add(rarity);
 
     card.querySelector(".card-title").textContent = result.name;
@@ -82,4 +86,19 @@ backCards.forEach((backCard, index) => {
     card.classList.remove("hidden");
     card.classList.add("active");
   });
+});
+
+const zoneInventaire = document.querySelector(".inventaire");
+
+const mycards = JSON.parse(localStorage.getItem("mycards")) || [];
+
+mycards.forEach((carte) => {
+  zoneInventaire.innerHTML += `
+    <div class="card ${carte.rarity}">
+      <h3>${carte.name}</h3>
+      <img src="${carte.image}" alt="${carte.name}">
+      <p>${carte.description}</p>
+      <p>ATK: ${carte.atk} | DFS: ${carte.dfs}</p>
+    </div>
+  `;
 });
