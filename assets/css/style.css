@@ -277,7 +277,7 @@ main {
 }
 
 #pack:hover {
-  transform: scale(1.05) translateY(-5px);
+  transform: translateY(-5px);
 }
 
 #save-button {
@@ -372,4 +372,102 @@ h1{
 h2{
   font-size: 20px;
   font-family: var(--font-family-inter);
+}
+
+.proba-main{
+  color: var(--white);
+  background-color: var(--bg-section);
+  border-radius: 32px;
+  border: 2px solid var(--grey);
+  
+}
+
+.proba-title{
+  color: var(--bg-icon);
+  font-weight: 400;
+}
+
+.proba-title-parent{
+  display: flex;
+  gap: 15px;
+  background-color: var(--bg-collection);
+  padding: 10px;
+  padding-left: 40px;
+  padding-right: 40px;
+  border-radius: 30px 30px 0px 0px;
+  border-bottom: 2px solid var(--grey);
+}
+
+.rarity-parent{
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.commun{
+  width: 100%;
+  padding: 15px;
+  padding-top: 40px;
+}
+
+.peu-commun{
+  width: 100%;
+  padding: 15px;
+}
+
+.rare{
+  width: 100%;
+  padding: 15px;
+}
+
+.epique{
+  width: 100%;
+  padding: 15px;
+}
+
+.legendaire{
+  width: 100%;
+  padding: 15px;
+  padding-bottom: 40px;
+}
+
+.title-pourcentage{
+  display: flex;
+  justify-content: space-between;
+}
+
+#pourcentage-commun{
+  background-color: var(--grey);
+  padding: 3px 13px 3px 13px;
+  border-radius: 15px;
+}
+
+.bar-commun{
+  background-color: var(--grey);
+  width: 55%;
+  height: 4px;
+}
+
+.bar-peu-commun{
+  background-color: var(--uncommon);
+  width: 25%;
+  height: 4px;
+}
+
+.bar-rare{
+  background-color: var(--rare);
+  width: 12%;
+  height: 4px;
+}
+
+.bar-epique{
+  background-color: var(--epic);
+  width: 6%;
+  height: 4px;
+}
+
+.bar-legendaire{
+  background-color: var(--legendary);
+  width: 2%;
+  height: 4px;
 }
