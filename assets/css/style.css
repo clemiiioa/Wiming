@@ -12,6 +12,9 @@
   --light-blue: #244673;
   --very-light-blue: #8bc3d9;
 
+  --bg-collection: #3d4c70;
+  --bg-section: #233252;
+  --bg-icon: #b3cada;
   --card-width: clamp(200px, 16vw, 280px);
 }
 
@@ -21,14 +24,61 @@
   box-sizing: border-box;
 }
 
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image: url("/assets/img/background.png");
+  background-size: cover;
+  background-position: center;
+}
+
+header {
+  padding: 25px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(
+    180deg,
+    rgba(40, 48, 74, 0.92) 0%,
+    rgba(33, 39, 62, 0.86) 100%
+  );
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px;
+  border: 2px solid var(--grey);
+  border-radius: 50px;
+  background-color: var(--bg-section);
+}
+
+header nav ul li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: 50px;
+  color: var(--white);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+header nav ul li img {
+  width: 24px;
+  height: 24px;
+}
+
 main {
+  flex: 1; /* Prend exactement tout l'espace restant sous le header */
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-  background-color: var(--light-black);
-  height: 100vh;
-  width: 100vw;
+  width: 100%;
 }
 
 .home-section {
@@ -52,6 +102,7 @@ main {
   align-items: center;
   gap: 20px;
   width: 100%;
+  perspective: 1000px;
 }
 
 .card,
@@ -60,7 +111,8 @@ main {
   aspect-ratio: 5 / 8;
   flex-shrink: 0;
   cursor: pointer;
-  transition: transform 0.3s ease-in-out;
+  backface-visibility: hidden;
+  transition: transform 0.6s;
 }
 
 .back-img:hover {
@@ -78,6 +130,24 @@ main {
   font-size: 16px;
   color: var(--white);
   overflow: hidden;
+  backface-visibility: hidden;
+  transition: transform 0.6s;
+}
+
+.card.hidden {
+  display: block;
+  width: 0;
+  padding: 0;
+  border: 0;
+  margin-left: -20px;
+  transform: rotateY(-180deg);
+}
+
+.back-img:not(.active) {
+  display: block;
+  width: 0;
+  margin-left: -20px;
+  transform: rotateY(180deg);
 }
 
 .back-img {
@@ -85,7 +155,6 @@ main {
   object-fit: contain;
 }
 
-.card.hidden,
 .hidden {
   display: none;
 }
@@ -190,6 +259,10 @@ main {
 #pack {
   width: 40%;
   cursor: pointer;
+}
+
+#pack:hover {
+  transform: scale(1.05);
 }
 
 /* Couleurs par rareté */

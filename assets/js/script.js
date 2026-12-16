@@ -3,6 +3,7 @@ import { wimingComponents } from "./dictionary.js";
 const cards = document.querySelectorAll(".card");
 const backCards = document.querySelectorAll(".back-img");
 const homeSection = document.querySelector(".home-section");
+const header = document.querySelector("header");
 const packSection = document.querySelector(".pack-section");
 const pack = document.querySelector("#pack");
 
@@ -45,6 +46,9 @@ const rollComponentFromRarity = (rarity) => {
 pack.addEventListener("click", () => {
   homeSection.classList.remove("active");
   homeSection.classList.add("hidden");
+
+  header.classList.remove("active");
+  header.classList.add("hidden");
 
   packSection.classList.remove("hidden");
   packSection.classList.add("active");
