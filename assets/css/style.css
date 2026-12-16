@@ -32,9 +32,13 @@
   box-sizing: border-box;
 }
 
+html{
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: var(--font-family-gabarito);
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
   flex-direction: column;
   background-image: url("/assets/img/background.png");
@@ -65,7 +69,7 @@ header nav ul {
   background-color: var(--bg-section);
 }
 
-header nav ul li {
+header nav ul a {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -76,7 +80,7 @@ header nav ul li {
   cursor: pointer;
 }
 
-header nav ul li img {
+header nav ul a img {
   width: 24px;
   height: 24px;
 }
@@ -268,10 +272,11 @@ main {
 #pack {
   width: 40%;
   cursor: pointer;
+  transition: transform ease-in-out 0.2s;
 }
 
 #pack:hover {
-  transform: scale(1.05);
+  transform: scale(1.05) translateY(-5px);
 }
 
 /* Couleurs par rareté */
@@ -349,5 +354,9 @@ main {
 }
 
 h1{
-  font-size: ;
+  font-size: 50px;
+}
+h2{
+  font-size: 20px;
+  font-family: var(--font-family-inter);
 }
