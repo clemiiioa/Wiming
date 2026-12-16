@@ -2,11 +2,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
 :root {
-  --legendary: #ffd015;
-  --epic: #ff43d3;
-  --rare: #0d8af5;
-  --uncommon: #1de06e;
-  --common: #dededc;
+  --legendary: #c0a138;
+  --epic: #b538c0;
+  --rare: #385ac0;
+  --uncommon: #38c042;
+  --common: #c4aec6;
 
   --light-black: #0f1620;
   --grey: #536473;
@@ -127,6 +127,7 @@ main {
   cursor: pointer;
   backface-visibility: hidden;
   transition: transform 0.6s;
+  margin-bottom: 50px;
 }
 
 .back-img:hover {
@@ -137,8 +138,7 @@ main {
   position: relative;
   padding: 12px;
   border-radius: 15px;
-  background-color: var(--dark-blue);
-  border: 4px solid var(--epic);
+  border: 2px solid var(--epic);
   box-shadow: 0 0 16px 3px rgba(15, 22, 32, 0.5) inset;
   font-family: "Inter", sans-serif;
   font-size: 16px;
@@ -184,11 +184,11 @@ main {
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background-color: var(--light-black);
   border: 2px solid var(--epic);
   font-size: 20px;
   font-weight: 700;
   color: var(--epic);
+  align-content: center;
 }
 
 .card .card-img {
@@ -217,12 +217,6 @@ main {
   padding: 10px;
   border-radius: 10px;
   border: 2px solid var(--light-blue);
-  background: linear-gradient(
-    180deg,
-    var(--light-black),
-    var(--dark-blue) 50%,
-    var(--light-black)
-  );
   text-align: left;
   overflow: hidden;
 }

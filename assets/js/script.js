@@ -7,7 +7,7 @@ const header = document.querySelector("header");
 const packSection = document.querySelector(".pack-section");
 const pack = document.querySelector("#pack");
 const saveCards = document.querySelector("#save-button");
-const inventoryZone = document.querySelector(".inventaire");
+const inventoryZone = document.querySelector(".inventory");
 
 const backImg = {
   common: "./assets/img/back-common.png",
@@ -53,13 +53,27 @@ const afficherInventaire = () => {
   const mycards = JSON.parse(localStorage.getItem("mycards")) || [];
   inventoryZone.innerHTML = "";
 
-  mycards.forEach((carte) => {
+  mycards.forEach((card) => {
     inventoryZone.innerHTML += `
-      <div class="card ${carte.rarity}">
-        <h3>${carte.name}</h3>
-        <img src="${carte.image}" alt="${carte.name}">
-        <p>${carte.description}</p>
-        <p>ATK: ${carte.atk} | DFS: ${carte.dfs}</p>
+      <div class="card ${card.rarity}">
+        <div class="card-badge">
+          <span>${card.rarity[0].toUpperCase()}</span>
+        </div>
+        <div class="card-img">
+          <img src="${card.image}" alt="${card.name}" />
+        </div>
+        <div class="card-content">
+          <h2 class="card-title">${card.name}</h2>
+          <p class="card-p">${card.description}</p>
+        </div>
+        <div class="card-stats">
+          <p class="card-stats-atk">
+            <img src="./assets/img/swords.png" alt="" /><span>${card.atk}</span>
+          </p>
+          <p class="card-stats-dfs">
+            <img src="./assets/img/security.png" alt="" /><span>${card.dfs}</span>
+          </p>
+        </div>
       </div>
     `;
   });
