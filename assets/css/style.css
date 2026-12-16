@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 
 :root {
   --legendary: #c0a138;
@@ -22,8 +22,6 @@
 
   --font-family-gabarito: "Gabarito", sans-serif;
   --font-family-inter: "Inter", sans-serif;
-
-  --font-size-title:
 }
 
 * {
@@ -32,13 +30,13 @@
   box-sizing: border-box;
 }
 
-html{
+html {
   scroll-behavior: smooth;
 }
 
 body {
   font-family: var(--font-family-gabarito);
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   background-image: url("/assets/img/background.png");
@@ -78,6 +76,7 @@ header nav ul a {
   color: var(--white);
   font-size: 15px;
   cursor: pointer;
+  text-decoration: none;
 }
 
 header nav ul a img {
@@ -85,13 +84,32 @@ header nav ul a img {
   height: 24px;
 }
 
+.collection:hover,
+.pack:hover,
+.shop:hover {
+  background-color: var(--light-blue);
+}
+
+.active-page {
+  background-color: var(--bg-collection);
+}
+
 main {
-  flex: 1; /* Prend exactement tout l'espace restant sous le header */
+  flex: 1;
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
   width: 100%;
+}
+
+h1 {
+  font-size: 50px;
+}
+
+h2 {
+  font-size: 20px;
+  font-family: var(--font-family-inter);
 }
 
 .home-section {
@@ -107,6 +125,11 @@ main {
 
 .home-section h2 {
   color: var(--grey);
+}
+
+/* Utilitaires d'affichage placés avant les règles d'animation spécifiques */
+.hidden {
+  display: none;
 }
 
 .pack-section.active {
@@ -130,31 +153,13 @@ main {
   margin-bottom: 50px;
 }
 
+.back-img {
+  display: block;
+  object-fit: contain;
+}
+
 .back-img:hover {
   scale: 1.05;
-}
-
-.card {
-  position: relative;
-  padding: 12px;
-  border-radius: 15px;
-  border: 2px solid var(--epic);
-  box-shadow: 0 0 16px 3px rgba(15, 22, 32, 0.5) inset;
-  font-family: "Inter", sans-serif;
-  font-size: 16px;
-  color: var(--white);
-  overflow: hidden;
-  backface-visibility: hidden;
-  transition: transform 0.6s;
-}
-
-.card.hidden {
-  display: block;
-  width: 0;
-  padding: 0;
-  border: 0;
-  margin-left: -20px;
-  transform: rotateY(-180deg);
 }
 
 .back-img:not(.active) {
@@ -164,13 +169,26 @@ main {
   transform: rotateY(180deg);
 }
 
-.back-img {
-  display: block;
-  object-fit: contain;
+.card {
+  position: relative;
+  padding: 12px;
+  border-radius: 15px;
+  border: 2px solid var(--epic);
+  box-shadow: 0 0 16px 3px rgba(15, 22, 32, 0.5) inset;
+  font-family: var(--font-family-inter);
+  font-size: 16px;
+  color: var(--white);
+  overflow: hidden;
 }
 
-.hidden {
-  display: none;
+/* Surcharge .hidden uniquement pour la rotation 3D des cartes */
+.card.hidden {
+  display: block;
+  width: 0;
+  padding: 0;
+  border: 0;
+  margin-left: -20px;
+  transform: rotateY(-180deg);
 }
 
 .card .card-badge {
@@ -181,6 +199,7 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
+  align-content: center;
   width: 38px;
   height: 38px;
   border-radius: 12px;
@@ -188,7 +207,6 @@ main {
   font-size: 20px;
   font-weight: 700;
   color: var(--epic);
-  align-content: center;
 }
 
 .card .card-img {
@@ -277,7 +295,7 @@ main {
 #save-button {
   position: absolute;
   bottom: 5%;
-  padding: 10px 10px;
+  padding: 10px;
   font-size: 20px;
   cursor: pointer;
   border-radius: 10px;
@@ -286,181 +304,273 @@ main {
   color: var(--white);
 }
 
-/* Couleurs par rareté */
-.card.legendary {
-  border-color: var(--legendary);
-}
+/* =========================================
+   Couleurs par rareté (Cartes uniquement)
+   ========================================= */
 
-.card.legendary .card-badge,
-.card.legendary .card-img {
-  border-color: var(--legendary);
-}
-
-.card.legendary .card-badge {
-  color: var(--legendary);
-}
-
-.card.epic {
-  border-color: var(--epic);
-}
-
-.card.epic .card-badge,
-.card.epic .card-img {
-  border-color: var(--epic);
-}
-
-.card.epic .card-badge {
-  color: var(--epic);
-}
-
-.card.rare {
-  border-color: var(--rare);
-}
-
-.card.rare .card-badge,
-.card.rare .card-img {
-  border-color: var(--rare);
-}
-
-.card.rare .card-badge {
-  color: var(--rare);
-}
-
-.card.uncommon {
-  border-color: var(--uncommon);
-}
-
-.card.uncommon .card-badge,
-.card.uncommon .card-img {
-  border-color: var(--uncommon);
-}
-
-.card.uncommon .card-badge {
-  color: var(--uncommon);
-}
-
+/* Common */
 .card.common {
   border-color: var(--common);
+  background:
+    linear-gradient(
+      180deg,
+      #565656 0.02%,
+      rgba(47, 41, 46, 0.94) 50%,
+      #4a4a4a 99.98%
+    ),
+    #d9d9d9;
 }
-
 .card.common .card-badge,
 .card.common .card-img {
   border-color: var(--common);
 }
-
-.card.common .card-badge {
+.card.common .card-badge,
+.card.common .card-title {
   color: var(--common);
 }
-
-.collection:hover, .pack:hover, .shop:hover{
-  background-color: var(--light-blue)
+.card.common .card-content {
+  color: var(--common);
+  border-color: var(--common);
+  background:
+    linear-gradient(
+      180deg,
+      #565656 0.02%,
+      rgba(47, 41, 46, 0.94) 50%,
+      #4a4a4a 99.98%
+    ),
+    #d9d9d9;
 }
 
-.active-page{
-  background-color: var(--bg-collection);
+/* Uncommon */
+.card.uncommon {
+  border-color: var(--uncommon);
+  background:
+    linear-gradient(
+      180deg,
+      #012103 0.02%,
+      rgba(1, 50, 3, 0.94) 50%,
+      #022101 99.98%
+    ),
+    #d9d9d9;
+}
+.card.uncommon .card-badge,
+.card.uncommon .card-img {
+  border-color: var(--uncommon);
+}
+.card.uncommon .card-badge,
+.card.uncommon .card-title {
+  color: var(--uncommon);
+}
+.card.uncommon .card-content {
+  color: var(--uncommon);
+  border-color: var(--uncommon);
+  background:
+    linear-gradient(
+      180deg,
+      #012103 0.02%,
+      rgba(1, 50, 3, 0.94) 50%,
+      #022101 99.98%
+    ),
+    #d9d9d9;
 }
 
-h1{
-  font-size: 50px;
+/* Rare */
+.card.rare {
+  border-color: var(--rare);
+  background:
+    linear-gradient(
+      180deg,
+      #010821 0.02%,
+      rgba(1, 8, 50, 0.94) 50%,
+      #010821 99.98%
+    ),
+    #d9d9d9;
 }
-h2{
-  font-size: 20px;
-  font-family: var(--font-family-inter);
+.card.rare .card-badge,
+.card.rare .card-img {
+  border-color: var(--rare);
+}
+.card.rare .card-badge,
+.card.rare .card-title {
+  color: var(--rare);
+}
+.card.rare .card-content {
+  color: var(--rare);
+  border-color: var(--rare);
+  background:
+    linear-gradient(
+      180deg,
+      #010821 0.02%,
+      rgba(1, 8, 50, 0.94) 50%,
+      #010821 99.98%
+    ),
+    #d9d9d9;
 }
 
-.proba-main{
+/* Epic */
+.card.epic {
+  border-color: var(--epic);
+  background:
+    linear-gradient(
+      180deg,
+      #1d0121 0.02%,
+      rgba(50, 1, 44, 0.94) 50%,
+      #1d0121 99.98%
+    ),
+    #d9d9d9;
+}
+.card.epic .card-badge,
+.card.epic .card-img {
+  border-color: var(--epic);
+}
+.card.epic .card-badge,
+.card.epic .card-title {
+  color: var(--epic);
+}
+.card.epic .card-content {
+  color: var(--epic);
+  border-color: var(--epic);
+  background:
+    linear-gradient(
+      180deg,
+      #1d0121 0.02%,
+      rgba(50, 1, 44, 0.94) 50%,
+      #1d0121 99.98%
+    ),
+    #d9d9d9;
+}
+
+/* Legendary */
+.card.legendary {
+  border-color: var(--legendary);
+  background:
+    linear-gradient(
+      180deg,
+      #211d01 0.02%,
+      rgba(50, 45, 1, 0.94) 50%,
+      #211d01 99.98%
+    ),
+    #d9d9d9;
+}
+.card.legendary .card-badge,
+.card.legendary .card-img {
+  border-color: var(--legendary);
+}
+.card.legendary .card-badge,
+.card.legendary .card-title {
+  color: var(--legendary);
+}
+.card.legendary .card-content {
+  color: var(--legendary);
+  border-color: var(--legendary);
+  background:
+    linear-gradient(
+      180deg,
+      #211d01 0.02%,
+      rgba(50, 45, 1, 0.94) 50%,
+      #211d01 99.98%
+    ),
+    #d9d9d9;
+}
+
+/* =========================================
+   Inventaire & Probabilités
+   ========================================= */
+
+.inventory-stats {
+  width: 30%;
+}
+
+.inventory {
+  margin-top: 5%;
+  width: 70%;
+  display: flex;
+  gap: 5%;
+  flex-wrap: wrap;
+  padding-right: 15%;
+  justify-content: right;
+}
+
+.proba-main {
   color: var(--white);
   background-color: var(--bg-section);
   border-radius: 32px;
   border: 2px solid var(--grey);
-  
 }
 
-.proba-title{
+.proba-title {
   color: var(--bg-icon);
   font-weight: 400;
 }
 
-.proba-title-parent{
+.proba-title-parent {
   display: flex;
   gap: 15px;
   background-color: var(--bg-collection);
-  padding: 10px;
-  padding-left: 40px;
-  padding-right: 40px;
-  border-radius: 30px 30px 0px 0px;
+  padding: 10px 40px;
+  border-radius: 30px 30px 0 0;
   border-bottom: 2px solid var(--grey);
 }
 
-.rarity-parent{
+.rarity-parent {
   display: flex;
   justify-content: center;
   flex-direction: column;
 }
 
-.commun{
+.rarity-parent .commun,
+.rarity-parent .peu-commun,
+.rarity-parent .rare,
+.rarity-parent .epique,
+.rarity-parent .legendaire {
   width: 100%;
   padding: 15px;
+}
+
+.rarity-parent .commun {
   padding-top: 40px;
 }
 
-.peu-commun{
-  width: 100%;
-  padding: 15px;
-}
-
-.rare{
-  width: 100%;
-  padding: 15px;
-}
-
-.epique{
-  width: 100%;
-  padding: 15px;
-}
-
-.legendaire{
-  width: 100%;
-  padding: 15px;
+.rarity-parent .legendaire {
   padding-bottom: 40px;
 }
 
-.title-pourcentage{
+.title-pourcentage {
   display: flex;
   justify-content: space-between;
 }
 
-#pourcentage-commun{
+#pourcentage-commun {
   background-color: var(--grey);
-  padding: 3px 13px 3px 13px;
+  padding: 3px 13px;
   border-radius: 15px;
 }
 
-.bar-commun{
+.bar-commun {
   background-color: var(--grey);
   width: 55%;
   height: 4px;
 }
 
-.bar-peu-commun{
+.bar-peu-commun {
   background-color: var(--uncommon);
   width: 25%;
   height: 4px;
 }
 
-.bar-rare{
+.bar-rare {
   background-color: var(--rare);
   width: 12%;
   height: 4px;
 }
 
-.bar-epique{
+.bar-epique {
   background-color: var(--epic);
   width: 6%;
   height: 4px;
 }
 
-.bar-legendaire{
+.bar-legendaire {
   background-color: var(--legendary);
   width: 2%;
   height: 4px;
