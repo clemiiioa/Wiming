@@ -103,6 +103,7 @@ main {
   gap: 20px;
   width: 100%;
   perspective: 1000px;
+  padding-bottom: 10%;
 }
 
 .card,
@@ -263,6 +264,18 @@ main {
 
 #pack:hover {
   transform: scale(1.05);
+}
+
+#save-button {
+  position: absolute;
+  bottom: 5%;
+  padding: 10px 10px;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 10px;
+  background-color: var(--light-blue);
+  border: none;
+  color: var(--white);
 }
 
 /* Couleurs par rareté */
