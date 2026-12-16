@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
 :root {
   --legendary: #ffd015;
   --epic: #ff43d3;
@@ -16,6 +19,11 @@
   --bg-section: #233252;
   --bg-icon: #b3cada;
   --card-width: clamp(200px, 16vw, 280px);
+
+  --font-family-gabarito: "Gabarito", sans-serif;
+  --font-family-inter: "Inter", sans-serif;
+
+  --font-size-title:
 }
 
 * {
@@ -25,6 +33,7 @@
 }
 
 body {
+  font-family: var(--font-family-gabarito);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -329,4 +338,16 @@ main {
 
 .card.common .card-badge {
   color: var(--common);
+}
+
+.collection:hover, .pack:hover, .shop:hover{
+  background-color: var(--light-blue)
+}
+
+.active-page{
+  background-color: var(--bg-collection);
+}
+
+h1{
+  font-size: ;
 }
