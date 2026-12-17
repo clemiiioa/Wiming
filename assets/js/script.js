@@ -11,7 +11,28 @@ const inventoryZone = document.querySelector(".inventory");
 const proba = document.querySelector(".proba-main");
 const timer = document.querySelector(".timer");
 const openPack = document.querySelector(".open-pack");
-openPack.disabled = true;
+
+let cardCounter = Number(localStorage.getItem("cardCounter")) || 0;
+let tempsRestant = 120;
+
+if (timer && openPack) {
+  timer.textContent = `Packs dispo : ${cardCounter} | Prochain dans : ${tempsRestant}s`;
+  openPack.disabled = cardCounter === 0;
+
+  const time = setInterval(() => {
+    if (tempsRestant > 0) {
+      tempsRestant--;
+    } else {
+      cardCounter++;
+      localStorage.setItem("cardCounter", cardCounter);
+      console.log("Packs disponibles :", cardCounter);
+      tempsRestant = 120;
+    }
+
+    timer.textContent = `Packs dispo : ${cardCounter} | Prochain dans : ${tempsRestant}s`;
+    openPack.disabled = cardCounter === 0;
+  }, 1000);
+}
 
 const backImg = {
   common: "./assets/img/back-common.png",
@@ -93,6 +114,9 @@ if (pack) {
 
     proba.classList.remove("active");
     proba.classList.add("hidden");
+    cardCounter--;
+    localStorage.setItem("cardCounter", cardCounter);
+    openPack.disabled = cardCounter === 0;
 
     packSection.classList.remove("hidden");
     packSection.classList.add("active");
@@ -146,23 +170,3 @@ if (saveCards) {
 }
 
 afficherInventaire();
-
-let cardCounter = 0;
-let tempsRestant = 6;
-timer.textContent = `Packs dispo : ${cardCounter} | Prochain dans : ${tempsRestant}s`;
-
-const time = setInterval(() => {
-  if (cardCounter === 0) {
-    openPack.disabled = false;
-  }
-
-  if (tempsRestant > 0) {
-    tempsRestant--;
-  } else {
-    cardCounter++;
-    console.log("Packs disponibles :", cardCounter);
-    tempsRestant = 6;
-  }
-
-  timer.textContent = `Packs dispo : ${cardCounter} | Prochain dans : ${tempsRestant}s`;
-}, 1000);
