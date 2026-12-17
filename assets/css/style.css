@@ -509,6 +509,7 @@ h2 {
 .proba-title {
   color: var(--bg-icon);
   font-weight: 700;
+  font-size: 16px;
 }
 
 .proba-title-parent {
@@ -517,7 +518,6 @@ h2 {
   background-color: var(--bg-collection);
   padding: 10px 20px;
   border-radius: 30px 30px 0 0;
-  border-bottom: 2px solid var(--grey);
 }
 
 .rarity-parent {
@@ -691,10 +691,12 @@ h2 {
   gap: 12px;
   padding: 10px 20px;
   background-color: var(--bg-collection);
+  
 }
 
 .stats-title {
   color: var(--bg-icon);
+  font-size: 16px;
 }
 
 .rarity-parent {
@@ -770,4 +772,28 @@ h2 {
   flex-direction: column;
   gap: 30px;
   order: 1;
+}
+
+.timer-main {
+  background-color: var(--bg-section);
+  border-radius: 30px;
+  overflow: hidden;
+  border: 2px solid var(--grey);
+  width: 100%;
+}
+
+.timer-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  background-color: var(--bg-collection);
+}
+
+.timer{
+  color: var(--bg-icon);
+  text-align: center;
+  padding-top: 30px;
+  padding-bottom: 30px;
 }
