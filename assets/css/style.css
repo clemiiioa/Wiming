@@ -32,6 +32,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-width: none;
 }
 
 body {
@@ -1002,4 +1003,31 @@ h2 {
 
 .inventory-all {
   align-items: flex-start;
+}
+
+.boutique-main {
+  background-color: var(--bg-section);
+  border-radius: 30px;
+  overflow: hidden;
+  border: 2px solid var(--grey);
+  width: 800px;
+  height: 500px;
+}
+
+.boutique-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  background-color: var(--bg-collection);
+}
+
+.boutique {
+  color: var(--bg-icon);
+  text-align: center;
+  font-size: 30px;
+  height: 455px;
+  display: flex;
+  align-items: center;
 }
