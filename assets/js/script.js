@@ -12,8 +12,11 @@ const proba = document.querySelector(".proba-main");
 const stats = document.querySelector(".stats-section");
 const timer = document.querySelector(".timer");
 const openPack = document.querySelector(".open-pack");
-const statsCards = document.querySelector("#completion-count");
+const statsCards = document.querySelector(".completion-count");
 const packDelay = document.querySelector(".timer-main");
+const easterEgg = document.querySelector("#easter-egg");
+const easterEggmsg = document.querySelector(".easter-egg-message");
+let easterEggClicks = 0;
 
 let cardCounter = Number(localStorage.getItem("cardCounter")) || 0;
 let tempsRestant = 120;
@@ -224,3 +227,14 @@ if (stats) {
     progressCircle.style.setProperty("--progress", pourcentage);
   }
 }
+
+easterEgg.addEventListener("click", (event) => {
+  easterEggClicks++;
+  console.log(easterEggClicks);
+  if (easterEggClicks === 10) {
+    easterEggmsg.classList.remove("hidden");
+    easterEggmsg.classList.add("active");
+    cardCounter++;
+    localStorage.setItem("cardCounter", cardCounter);
+  }
+});
