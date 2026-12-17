@@ -5,9 +5,10 @@ const backCards = document.querySelectorAll(".back-img");
 const homeSection = document.querySelector(".home-section");
 const header = document.querySelector("header");
 const packSection = document.querySelector(".pack-section");
-const pack = document.querySelector("#pack");
+const pack = document.querySelector(".home-section button");
 const saveCards = document.querySelector("#save-button");
 const inventoryZone = document.querySelector(".inventory");
+const proba = document.querySelector(".proba-main");
 
 const backImg = {
   common: "./assets/img/back-common.png",
@@ -86,6 +87,9 @@ if (pack) {
 
     header.classList.remove("active");
     header.classList.add("hidden");
+
+    proba.classList.remove("active");
+    proba.classList.add("hidden");
 
     packSection.classList.remove("hidden");
     packSection.classList.add("active");

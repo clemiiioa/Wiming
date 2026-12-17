@@ -304,9 +304,15 @@ h2 {
   color: var(--white);
 }
 
-/* =========================================
-   Couleurs par rareté (Cartes uniquement)
-   ========================================= */
+.open-pack {
+  padding: 10px;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 10px;
+  background-color: var(--light-blue);
+  border: none;
+  color: var(--white);
+}
 
 /* Common */
 .card.common {
