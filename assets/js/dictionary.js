@@ -2028,6 +2028,7 @@ export const wimingComponents = {
 			10000,
 			10000,
 			"Arrête de jouer et va te chercher un travail",
+			"assets/img/composants/legendary/Job application.png"
 		],
 	},
 };
