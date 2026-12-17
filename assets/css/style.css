@@ -952,6 +952,27 @@ h2 {
   animation-delay: 8s;
 }
 
+.easter-egg-message {
+  background-color: var(--light-blue);
+  padding: 1% 2%;
+  border-radius: 0px 20px 20px 0px;
+  font-size: 20px;
+  color: var(--white);
+  position: absolute;
+  left: 0;
+  top: 10%;
+  transform: translateX(0);
+  opacity: 1;
+  transition:
+    transform 0.8s ease-out,
+    opacity 0.8s ease-out;
+
+  @starting-style {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
 .stats-section2 {
   background-color: var(--bg-section);
   border-radius: 30px;
