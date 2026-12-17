@@ -9,6 +9,7 @@ const pack = document.querySelector(".home-section button");
 const saveCards = document.querySelector("#save-button");
 const inventoryZone = document.querySelector(".inventory");
 const proba = document.querySelector(".proba-main");
+const stats = document.querySelector(".stats-section");
 const timer = document.querySelector(".timer");
 const openPack = document.querySelector(".open-pack");
 
@@ -114,6 +115,10 @@ if (pack) {
 
     proba.classList.remove("active");
     proba.classList.add("hidden");
+
+    stats.classList.remove("active");
+    stats.classList.add("hidden");
+
     cardCounter--;
     localStorage.setItem("cardCounter", cardCounter);
     openPack.disabled = cardCounter === 0;
