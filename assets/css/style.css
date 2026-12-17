@@ -544,6 +544,7 @@ h2 {
 .title-pourcentage {
   display: flex;
   justify-content: space-between;
+  padding-bottom: 5px;
 }
 
 #pourcentage-commun {
@@ -552,32 +553,129 @@ h2 {
   border-radius: 15px;
 }
 
-.bar-commun {
+#pourcentage-peu-commun{
+  background-color: var(--uncommon);
+  padding: 3px 13px;
+  border-radius: 15px;
+}
+
+#pourcentage-rare{
+  background-color: var(--rare);
+  padding: 3px 13px;
+  border-radius: 15px;
+}
+
+#pourcentage-epique{
+  background-color: var(--epic);
+  padding: 3px 13px;
+  border-radius: 15px;
+}
+
+#pourcentage-legendaire{
+  background-color: var(--legendary);
+  padding: 3px 13px;
+  border-radius: 15px;
+}
+
+.bar-commun::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  content: "";
   background-color: var(--grey);
   width: 55%;
   height: 4px;
 }
 
-.bar-peu-commun {
+.bar-commun {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 30px;
+  overflow: hidden;
+  margin: 0;
+}
+
+
+.bar-peu-commun::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
   background-color: var(--uncommon);
   width: 25%;
   height: 4px;
 }
 
-.bar-rare {
+.bar-peu-commun {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 30px;
+  overflow: hidden;
+  margin: 0;
+}
+
+
+.bar-rare::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
   background-color: var(--rare);
   width: 12%;
   height: 4px;
 }
 
-.bar-epique {
+.bar-rare {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 30px;
+  overflow: hidden;
+  margin: 0;
+}
+
+
+.bar-epique::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
   background-color: var(--epic);
   width: 6%;
   height: 4px;
 }
 
-.bar-legendaire {
-  background-color: var(--legendary);
-  width: 2%;
+.bar-epique {
+  position: relative;
+  width: 100%;
   height: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0;
+}
+
+.bar-legendaire {
+  position: relative;
+  width: 100%;
+  height: 5px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 30px;
+  overflow: hidden;
+  margin: 0;
+}
+
+.bar-legendaire::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 2%;
+  background-color: var(--legendary);
 }
