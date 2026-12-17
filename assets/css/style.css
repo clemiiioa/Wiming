@@ -480,16 +480,6 @@ h2 {
     #d9d9d9;
 }
 
-/* =========================================
-   Inventaire & Probabilités
-   ========================================= */
-
-.inventory-stats {
-  width: 30%;
-  display: flex;
-  justify-content: center;
-}
-
 .inventory {
   margin-top: 5%;
   width: 70%;
@@ -800,13 +790,6 @@ h2 {
   padding-bottom: 30px;
 }
 
-.trier-main {
-  background-color: var(--bg-section);
-  border-radius: 30px 30px 0px 0px;
-  overflow: hidden;
-  width: 60%;
-}
-
 .trier-title {
   display: flex;
   justify-content: center;
@@ -817,8 +800,62 @@ h2 {
 }
 
 .trier{
+  display: flex;
+  justify-content: center;
   color: var(--bg-icon);
   text-align: center;
   padding-top: 30px;
   padding-bottom: 30px;
+}
+
+.select-composant-parent {
+  position: relative;
+  width: 80%;
+  display: flex;
+  justify-content: center;
+}
+
+.select-composant-parent::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--bg-icon, #9fb3c8);
+  border-bottom: 2px solid var(--bg-icon, #9fb3c8);
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+#select-composant {
+  appearance: none;
+  width: 100%;
+  padding: 12px 44px 12px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--bg-icon);
+  background-color: var(--bg-collection);
+  border-radius: 14px;
+}
+
+.inventory-stats {
+  position: static;
+  align-self: stretch;
+  width: 30%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.trier-main {
+  position: sticky;
+  top: 50%;
+  z-index: 10;
+  background-color: var(--bg-section);
+  border-radius: 30px;
+  overflow: hidden;
+  width: 60%;
+  border: 2px solid var(--grey);
 }
