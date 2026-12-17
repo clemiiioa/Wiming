@@ -113,6 +113,7 @@ h2 {
 }
 
 .home-section {
+  order: 2;
   display: flex;
   flex-direction: column;
   gap: 50px;
@@ -502,18 +503,19 @@ h2 {
   background-color: var(--bg-section);
   border-radius: 32px;
   border: 2px solid var(--grey);
+  width: 100%;
 }
 
 .proba-title {
   color: var(--bg-icon);
-  font-weight: 400;
+  font-weight: 700;
 }
 
 .proba-title-parent {
   display: flex;
   gap: 15px;
   background-color: var(--bg-collection);
-  padding: 10px 40px;
+  padding: 10px 20px;
   border-radius: 30px 30px 0 0;
   border-bottom: 2px solid var(--grey);
 }
@@ -522,23 +524,20 @@ h2 {
   display: flex;
   justify-content: center;
   flex-direction: column;
+  border-radius: 30px;
 }
 
-.rarity-parent .commun,
-.rarity-parent .peu-commun,
-.rarity-parent .rare,
-.rarity-parent .epique,
-.rarity-parent .legendaire {
+.rarity-parent .commun, .rarity-parent .peu-commun, .rarity-parent .rare, .rarity-parent .epique, .rarity-parent .legendaire {
   width: 100%;
-  padding: 15px;
+  
 }
 
 .rarity-parent .commun {
-  padding-top: 40px;
+  padding-top: 20px;
 }
 
 .rarity-parent .legendaire {
-  padding-bottom: 40px;
+  padding-bottom: 20px;
 }
 
 .title-pourcentage {
@@ -597,7 +596,6 @@ h2 {
   margin: 0;
 }
 
-
 .bar-peu-commun::before {
   content: "";
   position: absolute;
@@ -618,7 +616,6 @@ h2 {
   margin: 0;
 }
 
-
 .bar-rare::before {
   content: "";
   position: absolute;
@@ -638,7 +635,6 @@ h2 {
   overflow: hidden;
   margin: 0;
 }
-
 
 .bar-epique::before {
   content: "";
@@ -678,4 +674,100 @@ h2 {
   height: 100%;
   width: 2%;
   background-color: var(--legendary);
+}
+
+.stats-section {
+  background-color: var(--bg-section);
+  border-radius: 30px;
+  overflow: hidden;
+  border: 2px solid var(--grey);
+  width: 100%;
+}
+
+.stats-title-parent {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  background-color: var(--bg-collection);
+}
+
+.stats-title {
+  color: var(--bg-icon);
+}
+
+.rarity-parent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 22px 24px;
+  background-color: var(--bg-section);
+}
+
+.completion-ring {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: var(--bg-collection);
+}
+
+.completion-ring::before {
+  content: "";
+  position: absolute;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background-color: var(--bg-section);
+}
+
+.completion-percent {
+  position: relative;
+  z-index: 1;
+  color: var(--white);
+}
+
+.completion-info {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.completion-info h3 {
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: var(--bg-icon);
+}
+
+.completion-info p {
+  font-size: 16px;
+  color: var(--bg-icon);
+}
+
+.completion-info img {
+  margin-top: 4px;
+}
+
+.stats-parent {
+  display: flex;
+  justify-content: center;
+  flex-direction: row;
+  padding: 10px;
+  gap: 10px;
+}
+
+.proba-stats{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 30px;
+  order: 1;
 }
