@@ -9,6 +9,9 @@ const pack = document.querySelector(".home-section button");
 const saveCards = document.querySelector("#save-button");
 const inventoryZone = document.querySelector(".inventory");
 const proba = document.querySelector(".proba-main");
+const timer = document.querySelector(".timer");
+const openPack = document.querySelector(".open-pack");
+openPack.disabled = true;
 
 const backImg = {
   common: "./assets/img/back-common.png",
@@ -143,3 +146,23 @@ if (saveCards) {
 }
 
 afficherInventaire();
+
+let cardCounter = 0;
+let tempsRestant = 6;
+timer.textContent = `Packs dispo : ${cardCounter} | Prochain dans : ${tempsRestant}s`;
+
+const time = setInterval(() => {
+  if (cardCounter === 0) {
+    openPack.disabled = false;
+  }
+
+  if (tempsRestant > 0) {
+    tempsRestant--;
+  } else {
+    cardCounter++;
+    console.log("Packs disponibles :", cardCounter);
+    tempsRestant = 6;
+  }
+
+  timer.textContent = `Packs dispo : ${cardCounter} | Prochain dans : ${tempsRestant}s`;
+}, 1000);
