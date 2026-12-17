@@ -96,6 +96,7 @@ header nav ul a img {
 
 main {
   flex: 1;
+  padding: 4vh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -332,14 +333,17 @@ h2 {
     ),
     #d9d9d9;
 }
+
 .card.common .card-badge,
 .card.common .card-img {
   border-color: var(--common);
 }
+
 .card.common .card-badge,
 .card.common .card-title {
   color: var(--common);
 }
+
 .card.common .card-content {
   color: var(--common);
   border-color: var(--common);
@@ -365,14 +369,17 @@ h2 {
     ),
     #d9d9d9;
 }
+
 .card.uncommon .card-badge,
 .card.uncommon .card-img {
   border-color: var(--uncommon);
 }
+
 .card.uncommon .card-badge,
 .card.uncommon .card-title {
   color: var(--uncommon);
 }
+
 .card.uncommon .card-content {
   color: var(--uncommon);
   border-color: var(--uncommon);
@@ -398,14 +405,17 @@ h2 {
     ),
     #d9d9d9;
 }
+
 .card.rare .card-badge,
 .card.rare .card-img {
   border-color: var(--rare);
 }
+
 .card.rare .card-badge,
 .card.rare .card-title {
   color: var(--rare);
 }
+
 .card.rare .card-content {
   color: var(--rare);
   border-color: var(--rare);
@@ -431,14 +441,17 @@ h2 {
     ),
     #d9d9d9;
 }
+
 .card.epic .card-badge,
 .card.epic .card-img {
   border-color: var(--epic);
 }
+
 .card.epic .card-badge,
 .card.epic .card-title {
   color: var(--epic);
 }
+
 .card.epic .card-content {
   color: var(--epic);
   border-color: var(--epic);
@@ -464,14 +477,17 @@ h2 {
     ),
     #d9d9d9;
 }
+
 .card.legendary .card-badge,
 .card.legendary .card-img {
   border-color: var(--legendary);
 }
+
 .card.legendary .card-badge,
 .card.legendary .card-title {
   color: var(--legendary);
 }
+
 .card.legendary .card-content {
   color: var(--legendary);
   border-color: var(--legendary);
@@ -889,4 +905,227 @@ h2 {
 .snow i:nth-child(12) {
   left: 70%;
   animation-delay: 8s;
+}
+
+/* ================ Responsive ================ */
+
+@media (max-width: 900px) {
+  main {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+    padding: 32px 5vw;
+  }
+
+  .home-section {
+    order: 1;
+    width: 100%;
+    gap: 24px;
+  }
+
+  .home-section h1 {
+    font-size: clamp(32px, 6vw, 46px);
+  }
+
+  .proba-stats {
+    order: 2;
+    width: min(100%, 520px);
+    margin: 0 auto;
+    gap: 18px;
+  }
+
+  .inventory-stats,
+  .inventory {
+    width: 100%;
+  }
+
+  .inventory {
+    justify-content: center;
+    gap: 20px;
+    padding-right: 0;
+  }
+
+  .pack-section.active {
+    position: relative;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 24px 0;
+  }
+
+  .pack-section .card,
+  .pack-section .back-img {
+    margin-bottom: 0;
+  }
+
+  #save-button {
+    position: static;
+    flex-basis: 100%;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 12px;
+  }
+
+  header nav {
+    width: 100%;
+  }
+
+  header nav ul {
+    justify-content: space-between;
+    gap: 2px;
+    width: 100%;
+  }
+
+  header nav ul a {
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 10px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  header nav ul a img {
+    width: 20px;
+    height: 20px;
+  }
+
+  main {
+    gap: 28px;
+    padding: 24px 12px 32px;
+  }
+
+  .home-section {
+    gap: 18px;
+  }
+
+  .home-section h1 {
+    font-size: clamp(28px, 8vw, 38px);
+  }
+
+  .home-section h2 {
+    font-size: 17px;
+  }
+
+  #pack {
+    width: min(70vw, 260px);
+  }
+
+  .open-pack,
+  #save-button {
+    min-height: 44px;
+    padding: 10px 20px;
+    font-size: 18px;
+  }
+
+  .proba-title-parent,
+  .stats-title-parent,
+  .timer-title {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .proba-title {
+    font-size: 14px;
+  }
+
+  .rarity-parent {
+    gap: 20px;
+    padding: 18px 16px;
+  }
+
+  .stats-parent {
+    gap: 16px;
+  }
+
+  .completion-ring {
+    width: 92px;
+    height: 92px;
+    flex-shrink: 0;
+  }
+
+  .completion-ring::before {
+    width: 70px;
+    height: 70px;
+  }
+
+  .completion-info h3 {
+    font-size: 16px;
+  }
+
+  .completion-info p {
+    font-size: 14px;
+  }
+
+  .timer {
+    padding: 22px 12px;
+  }
+
+  .inventory {
+    gap: 16px;
+  }
+
+  .pack-section.active {
+    gap: 12px;
+    --card-width: clamp(140px, 40vw, 190px);
+  }
+
+  .inventory {
+    --card-width: clamp(140px, 40vw, 190px);
+  }
+
+  .pack-section .card,
+  .inventory .card {
+    padding: 10px;
+  }
+
+  .card .card-badge {
+    top: 14px;
+    left: 14px;
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+  }
+
+  .card .card-img {
+    height: 105px;
+  }
+
+  .card .card-content {
+    top: 125px;
+    left: 10px;
+    right: 10px;
+    bottom: 40px;
+    padding: 8px;
+  }
+
+  .card .card-content .card-title {
+    font-size: 15px;
+    line-height: 18px;
+  }
+
+  .card .card-content .card-p {
+    font-size: 12px;
+    line-height: 15px;
+  }
+
+  .card .card-stats {
+    left: 12px;
+    right: 12px;
+    bottom: 9px;
+  }
+
+  .card .card-stats .card-stats-atk,
+  .card .card-stats .card-stats-dfs {
+    gap: 4px;
+    font-size: 14px;
+  }
+
+  .card .card-stats .card-stats-atk img,
+  .card .card-stats .card-stats-dfs img {
+    width: 20px;
+    height: 20px;
+  }
 }
