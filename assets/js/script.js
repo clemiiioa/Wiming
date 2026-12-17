@@ -81,7 +81,22 @@ const afficherInventaire = () => {
   const mycards = JSON.parse(localStorage.getItem("mycards")) || [];
   inventoryZone.innerHTML = "";
 
+  const groupedCards = {};
+
   mycards.forEach((card) => {
+    const key = `${card.rarity}-${card.name}`;
+
+    if (groupedCards[key]) {
+      groupedCards[key].count++;
+    } else {
+      groupedCards[key] = { ...card, count: 1 };
+    }
+  });
+
+  Object.values(groupedCards).forEach((card) => {
+    const countBadge =
+      card.count > 1 ? `<div class="card-count">x${card.count}</div>` : "";
+
     inventoryZone.innerHTML += `
       <div class="card ${card.rarity}">
         <div class="card-badge">
@@ -101,7 +116,8 @@ const afficherInventaire = () => {
           <p class="card-stats-dfs">
             <img src="./assets/img/security.png" alt="" /><span>${card.dfs}</span>
           </p>
-        </div>
+        </div class="badge-count">
+        ${countBadge}
       </div>
     `;
   });
@@ -181,15 +197,30 @@ if (saveCards) {
 
 afficherInventaire();
 
+const progressCircle = document.querySelector(".progress-circle");
+const completionPercent = document.querySelector("#completion-percent");
+
 if (stats) {
-  const nbSauvegardees = (JSON.parse(localStorage.getItem("mycards")) || [])
-    .length;
+  const mycards = JSON.parse(localStorage.getItem("mycards")) || [];
+  const cartesUniques = new Set(mycards.map((c) => `${c.rarity}-${c.name}`));
+  const nbSauvegardees = cartesUniques.size;
+
   localStorage.setItem("nbSauvegardees", nbSauvegardees);
 
   let totalCartes = 0;
-
   for (const rarityDict of Object.values(wimingComponents)) {
     totalCartes += Object.keys(rarityDict).length;
   }
+
   statsCards.textContent = `${nbSauvegardees} / ${totalCartes} cartes`;
+
+  const pourcentage =
+    totalCartes > 0 ? Math.round((nbSauvegardees / totalCartes) * 100) : 0;
+
+  if (completionPercent) {
+    completionPercent.textContent = `${pourcentage}%`;
+  }
+  if (progressCircle) {
+    progressCircle.style.setProperty("--progress", pourcentage);
+  }
 }
