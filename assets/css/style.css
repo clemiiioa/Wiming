@@ -117,7 +117,7 @@ h2 {
   order: 2;
   display: flex;
   flex-direction: column;
-  gap: 50px;
+  gap: 20px;
   align-items: center;
 }
 
@@ -890,6 +890,7 @@ h2 {
 }
 
 .snow i {
+  z-index: -2;
   position: absolute;
   top: -10%;
   color: #fff;
@@ -1030,4 +1031,21 @@ h2 {
   height: 455px;
   display: flex;
   align-items: center;
+}
+
+.gif-light{
+  height: 100px;
+  position: absolute;
+  top: 85px;
+  left: 0;
+  display: flex;
+  flex-direction: row;
+  width: 100vw;
+  z-index: -1;
+}
+
+.img-gif{
+  width: 25vw;
+  overflow: hidden;
+  object-fit: cover;
 }
