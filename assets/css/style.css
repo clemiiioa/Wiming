@@ -313,6 +313,11 @@ h2 {
   background-color: var(--light-blue);
   border: none;
   color: var(--white);
+  transition: transform ease-in-out 0.2s;
+}
+
+.open-pack:hover {
+  transform: translateY(-5px);
 }
 
 /* Common */
@@ -519,9 +524,12 @@ h2 {
   border-radius: 30px;
 }
 
-.rarity-parent .commun, .rarity-parent .peu-commun, .rarity-parent .rare, .rarity-parent .epique, .rarity-parent .legendaire {
+.rarity-parent .commun,
+.rarity-parent .peu-commun,
+.rarity-parent .rare,
+.rarity-parent .epique,
+.rarity-parent .legendaire {
   width: 100%;
-  
 }
 
 .rarity-parent .commun {
@@ -544,25 +552,25 @@ h2 {
   border-radius: 15px;
 }
 
-#pourcentage-peu-commun{
+#pourcentage-peu-commun {
   background-color: var(--uncommon);
   padding: 3px 13px;
   border-radius: 15px;
 }
 
-#pourcentage-rare{
+#pourcentage-rare {
   background-color: var(--rare);
   padding: 3px 13px;
   border-radius: 15px;
 }
 
-#pourcentage-epique{
+#pourcentage-epique {
   background-color: var(--epic);
   padding: 3px 13px;
   border-radius: 15px;
 }
 
-#pourcentage-legendaire{
+#pourcentage-legendaire {
   background-color: var(--legendary);
   padding: 3px 13px;
   border-radius: 15px;
@@ -683,7 +691,6 @@ h2 {
   gap: 12px;
   padding: 10px 20px;
   background-color: var(--bg-collection);
-  
 }
 
 .stats-title {
@@ -700,30 +707,36 @@ h2 {
   background-color: var(--bg-section);
 }
 
-.completion-ring {
-  position: relative;
+.progress-circle {
+  --progress: 0;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--very-light-blue) calc(var(--progress) * 1%),
+    var(--grey) 0
+  );
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 112px;
-  height: 112px;
-  border-radius: 50%;
-  background: var(--bg-collection);
-}
-
-.completion-ring::before {
-  content: "";
-  position: absolute;
-  width: 86px;
-  height: 86px;
-  border-radius: 50%;
-  background-color: var(--bg-section);
-}
-
-.completion-percent {
   position: relative;
-  z-index: 1;
+  transition: background 0.5s ease;
+}
+
+.progress-circle::before {
+  content: "";
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: var(--grey);
+  position: absolute;
+}
+
+#completion-percent {
+  position: relative;
   color: var(--white);
+  font-weight: bold;
+  font-size: 1.2rem;
 }
 
 .completion-info {
@@ -757,7 +770,7 @@ h2 {
   gap: 10px;
 }
 
-.proba-stats{
+.proba-stats {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -783,7 +796,7 @@ h2 {
   background-color: var(--bg-collection);
 }
 
-.timer{
+.timer {
   color: var(--bg-icon);
   text-align: center;
   padding-top: 30px;
@@ -858,4 +871,85 @@ h2 {
   overflow: hidden;
   width: 60%;
   border: 2px solid var(--grey);
+}
+
+.card-count {
+  display: flex;
+  bottom: 15px;
+  position: absolute;
+  margin-left: 42%;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snow i {
+  position: absolute;
+  top: -10%;
+  color: #fff;
+  font-style: normal;
+  font-size: 1.2em;
+  text-shadow: 0 0 5px #000;
+  animation: fall 10s linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(115vh) translateX(40px);
+  }
+}
+
+/* Positions et décalages de départ */
+.snow i:nth-child(1) {
+  left: 5%;
+  animation-delay: 0s;
+}
+.snow i:nth-child(2) {
+  left: 15%;
+  animation-delay: 2s;
+}
+.snow i:nth-child(3) {
+  left: 25%;
+  animation-delay: 4s;
+}
+.snow i:nth-child(4) {
+  left: 35%;
+  animation-delay: 1s;
+}
+.snow i:nth-child(5) {
+  left: 45%;
+  animation-delay: 6s;
+}
+.snow i:nth-child(6) {
+  left: 55%;
+  animation-delay: 3s;
+}
+.snow i:nth-child(7) {
+  left: 65%;
+  animation-delay: 5s;
+}
+.snow i:nth-child(8) {
+  left: 75%;
+  animation-delay: 0.5s;
+}
+.snow i:nth-child(9) {
+  left: 85%;
+  animation-delay: 2.5s;
+}
+.snow i:nth-child(10) {
+  left: 95%;
+  animation-delay: 4.5s;
+}
+.snow i:nth-child(11) {
+  left: 20%;
+  animation-delay: 7s;
+}
+.snow i:nth-child(12) {
+  left: 70%;
+  animation-delay: 8s;
 }
