@@ -854,9 +854,7 @@ h2 {
 }
 
 .inventory-stats {
-  position: static;
-  align-self: stretch;
-  width: 30%;
+  width: 100%;
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -869,7 +867,7 @@ h2 {
   background-color: var(--bg-section);
   border-radius: 30px;
   overflow: hidden;
-  width: 60%;
+  width: 100%;
   border: 2px solid var(--grey);
 }
 
@@ -952,4 +950,33 @@ h2 {
 .snow i:nth-child(12) {
   left: 70%;
   animation-delay: 8s;
+}
+
+.stats-section2 {
+  background-color: var(--bg-section);
+  border-radius: 30px;
+  overflow: hidden;
+  border: 2px solid var(--grey);
+  width: 100%;
+}
+
+.stats-title-parent2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  background-color: var(--bg-collection);
+}
+
+.sidebar{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky;
+  margin-top: 5%;
+}
+
+.inventory-all{
+  align-items: flex-start;
 }
