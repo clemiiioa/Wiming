@@ -13,6 +13,7 @@ const stats = document.querySelector(".stats-section");
 const timer = document.querySelector(".timer");
 const openPack = document.querySelector(".open-pack");
 const statsCards = document.querySelector("#completion-count");
+const packDelay = document.querySelector(".timer-main");
 
 let cardCounter = Number(localStorage.getItem("cardCounter")) || 0;
 let tempsRestant = 120;
@@ -119,6 +120,9 @@ if (pack) {
 
     stats.classList.remove("active");
     stats.classList.add("hidden");
+
+    packDelay.classList.remove("active");
+    packDelay.classList.add("hidden");
 
     cardCounter--;
     localStorage.setItem("cardCounter", cardCounter);
