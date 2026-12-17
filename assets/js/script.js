@@ -175,3 +175,17 @@ if (saveCards) {
 }
 
 afficherInventaire();
+
+if (stats) {
+  const nbSauvegardees = (JSON.parse(localStorage.getItem("mycards")) || [])
+    .length;
+  localStorage.setItem("nbSauvegardees", nbSauvegardees);
+
+  let totalCartes = 0;
+
+  for (const rarityDict of Object.values(wimingComponents)) {
+    totalCartes += Object.keys(rarityDict).length;
+  }
+  const compteur = `${nbSauvegardees} / ${totalCartes}`;
+  console.log(compteur)
+}
