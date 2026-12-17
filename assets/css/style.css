@@ -728,7 +728,7 @@ h2 {
   width: 82px;
   height: 82px;
   border-radius: 50%;
-  background: var(--grey);
+  background: var(--bg-section);
   position: absolute;
 }
 
