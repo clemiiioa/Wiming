@@ -2024,5 +2024,10 @@ export const wimingComponents = {
 			"Sortie : T4 2022 | Techno : Zen 4 Genoa (5 nm, 64 cœurs / 128 threads) | Perf : Calcul intensif et virtualisation cloud.",
 			"assets/img/composants/legendary/AMD EPYC 9554.jpg",
 		],
+		"Job application": [
+			10000,
+			10000,
+			"Arrête de jouer et va te chercher un travail",
+		],
 	},
 };
