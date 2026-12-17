@@ -732,7 +732,7 @@ h2 {
   position: absolute;
 }
 
-#completion-percent {
+.completion-percent {
   position: relative;
   color: var(--white);
   font-weight: bold;
@@ -812,7 +812,7 @@ h2 {
   background-color: var(--bg-collection);
 }
 
-.trier{
+.trier {
   display: flex;
   justify-content: center;
   color: var(--bg-icon);
@@ -839,7 +839,9 @@ h2 {
   border-bottom: 2px solid var(--bg-icon, #9fb3c8);
   transform: translateY(-65%) rotate(45deg);
   pointer-events: none;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
 }
 
 #select-composant {
@@ -990,7 +992,7 @@ h2 {
   background-color: var(--bg-collection);
 }
 
-.sidebar{
+.sidebar {
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -998,6 +1000,6 @@ h2 {
   margin-top: 5%;
 }
 
-.inventory-all{
+.inventory-all {
   align-items: flex-start;
 }

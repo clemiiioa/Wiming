@@ -14,7 +14,7 @@ const timer = document.querySelector(".timer");
 const openPack = document.querySelector(".open-pack");
 const statsCards = document.querySelector(".completion-count");
 const packDelay = document.querySelector(".timer-main");
-const easterEgg = document.querySelector("#easter-egg");
+const easterEgg = document.querySelector(".easter-egg");
 const easterEggmsg = document.querySelector(".easter-egg-message");
 let easterEggClicks = 0;
 
@@ -201,7 +201,7 @@ if (saveCards) {
 afficherInventaire();
 
 const progressCircle = document.querySelector(".progress-circle");
-const completionPercent = document.querySelector("#completion-percent");
+const completionPercent = document.querySelector(".completion-percent");
 
 if (stats) {
   const mycards = JSON.parse(localStorage.getItem("mycards")) || [];
