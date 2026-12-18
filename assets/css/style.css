@@ -494,7 +494,6 @@ h2 {
 }
 
 .proba-main {
-	margin: 25px;
 	color: var(--white);
 	background-color: var(--bg-section);
 	border-radius: 32px;
@@ -768,6 +767,7 @@ h2 {
 }
 
 .proba-stats {
+	width: 25%;
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -1002,6 +1002,7 @@ h2 {
 }
 
 .sidebar {
+	width: 20%;
 	display: flex;
 	flex-direction: column;
 	gap: 20px;
