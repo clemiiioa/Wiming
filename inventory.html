@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WiMING | Collection</title>
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <script type="module" src="./assets/js/script.js"></script>
+  </head>
+  <body>
+    <header class="active">
+      <nav>
+        <ul>
+          <a class="collection active-page" href="inventory.html">
+            <img src="./assets/img/collection.svg" />Collection
+          </a>
+          <a class="pack" href="index.html">
+            <img src="./assets/img/pack.svg" />Packs
+          </a>
+          <a class="shop" href="shop.html">
+            <img src="./assets/img/shop.svg" />Boutique
+          </a>
+        </ul>
+      </nav>
+    </header>
+    <main class="inventory-all">
+      <section class="sidebar">
+        <div class="inventory-stats">
+          <div class="trier-main">
+            <div class="trier-title">
+              <img src="./assets/img/trier-par.svg" alt="" class="trier-icon" />
+              <h2 class="proba-title">TRIER PAR</h2>
+            </div>
+            <div class="trier-parent">
+              <form class="trier" action="">
+                <div class="select-composant-parent">
+                  <select
+                    name="composants"
+                    id="select-composant"
+                    aria-label="Trier les composants par"
+                  >
+                    <option value="obtention">Obtention</option>
+                    <option value="types">Types</option>
+                    <option value="rarete">Raretés</option>
+                  </select>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="stats-section">
+          <div class="stats-title-parent2">
+            <img src="./assets/img/stats.svg" alt="" />
+            <h2 class="stats-title">STATISTIQUES</h2>
+          </div>
+          <div class="stats-parent">
+            <div class="progress-circle">
+              <span class="completion-percent">0%</span>
+            </div>
+            <div class="completion-info">
+              <h3>COMPLETION</h3>
+              <p class="completion-count">0/0 cartes</p>
+              <img src="./assets/img/cartes-ensemble.svg" alt="" />
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="inventory"></div>
+      <div class="snow" aria-hidden="true">
+        <i>❅</i><i>❅</i><i>❅</i><i>❅</i><i>❅</i><i>❅</i> <i>❅</i><i>❅</i><i>❅</i
+        ><i>❅</i><i>❅</i><i>❅</i>
+      </div>
+      <div class="gif-light">
+        <img class="img-gif" src="./assets/img/christmas-lights-acegif-59-no-bg.gif" alt="">
+        <img class="img-gif" src="./assets/img/christmas-lights-acegif-59-no-bg.gif" alt="">
+        <img class="img-gif" src="./assets/img/christmas-lights-acegif-59-no-bg.gif" alt="">
+        <img class="img-gif" src="./assets/img/christmas-lights-acegif-59-no-bg.gif" alt="">
+      </div>
+    </main>
+    <footer></footer>
+  </body>
+</html>
