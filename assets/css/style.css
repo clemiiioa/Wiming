@@ -40,7 +40,7 @@ body {
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
-	background-image: url("/assets/img/background.png");
+	background-image: url("../assets/img/background.png");
 	background-size: cover;
 	background-position: center;
 }
