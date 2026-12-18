@@ -42,7 +42,7 @@ if (timer && openPack) {
 
 const backImg = {
 	common: "./assets/img/back-common.png",
-	uncommon: "./assets/img/back-uncommon.png",
+	uncommon: "./assets/img/back-Uncommon.png",
 	rare: "./assets/img/back-rare.png",
 	epic: "./assets/img/back-epic.png",
 	legendary: "./assets/img/back-legendary.png",
