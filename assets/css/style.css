@@ -99,7 +99,7 @@ main {
 	padding-top: 4vh;
 	display: flex;
 	justify-content: center;
-	align-items: flex-start;
+	align-items: center;
 	text-align: center;
 	width: 100%;
 }
@@ -142,6 +142,7 @@ h2 {
 	gap: 20px;
 	width: 100%;
 	perspective: 1000px;
+	padding-top: 10%;
 	padding-bottom: 10%;
 }
 
@@ -493,7 +494,6 @@ h2 {
 }
 
 .proba-main {
-	margin: 25px;
 	color: var(--white);
 	background-color: var(--bg-section);
 	border-radius: 32px;
@@ -767,6 +767,7 @@ h2 {
 }
 
 .proba-stats {
+	width: 25%;
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -1001,6 +1002,7 @@ h2 {
 }
 
 .sidebar {
+	width: 20%;
 	display: flex;
 	flex-direction: column;
 	gap: 20px;
