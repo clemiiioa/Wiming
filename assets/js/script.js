@@ -41,11 +41,11 @@ if (timer && openPack) {
 }
 
 const backImg = {
-  common: "./assets/img/back-common.png",
-  uncommon: "./assets/img/back-uncommon.png",
-  rare: "./assets/img/back-rare.png",
-  epic: "./assets/img/back-epic.png",
-  legendary: "./assets/img/back-legendary.png",
+  common: "../assets/img/back-common.png",
+  uncommon: "../assets/img/back-uncommon.png",
+  rare: "../assets/img/back-rare.png",
+  epic: "../assets/img/back-epic.png",
+  legendary: "../assets/img/back-legendary.png",
 };
 
 let packCards = [];
@@ -114,10 +114,10 @@ const afficherInventaire = () => {
         </div>
         <div class="card-stats">
           <p class="card-stats-atk">
-            <img src="./assets/img/swords.png" alt="" /><span>${card.atk}</span>
+            <img src="../assets/img/swords.png" alt="" /><span>${card.atk}</span>
           </p>
           <p class="card-stats-dfs">
-            <img src="./assets/img/security.png" alt="" /><span>${card.dfs}</span>
+            <img src="../assets/img/security.png" alt="" /><span>${card.dfs}</span>
           </p>
         </div class="badge-count">
         ${countBadge}
