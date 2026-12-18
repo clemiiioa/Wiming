@@ -19,7 +19,7 @@ const easterEggmsg = document.querySelector(".easter-egg-message");
 let easterEggClicks = 0;
 
 let cardCounter = Number(localStorage.getItem("cardCounter")) || 0;
-let tempsRestant = 120;
+let tempsRestant = 600;
 
 if (timer && openPack) {
   timer.textContent = `Packs dispo : ${cardCounter} | Prochain dans : ${tempsRestant}s`;
