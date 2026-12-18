@@ -19,88 +19,88 @@ const easterEggmsg = document.querySelector(".easter-egg-message");
 let easterEggClicks = 0;
 
 let cardCounter = Number(localStorage.getItem("cardCounter")) || 0;
-let tempsRestant = 120;
+let tempsRestant = 600;
 
 if (timer && openPack) {
-  timer.textContent = `Packs dispo : ${cardCounter} | Prochain dans : ${tempsRestant}s`;
-  openPack.disabled = cardCounter === 0;
+	timer.textContent = `Packs dispo : ${cardCounter} | Prochain dans : ${tempsRestant}s`;
+	openPack.disabled = cardCounter === 0;
 
-  const time = setInterval(() => {
-    if (tempsRestant > 0) {
-      tempsRestant--;
-    } else {
-      cardCounter++;
-      localStorage.setItem("cardCounter", cardCounter);
-      console.log("Packs disponibles :", cardCounter);
-      tempsRestant = 600;
-    }
+	const time = setInterval(() => {
+		if (tempsRestant > 0) {
+			tempsRestant--;
+		} else {
+			cardCounter++;
+			localStorage.setItem("cardCounter", cardCounter);
+			console.log("Packs disponibles :", cardCounter);
+			tempsRestant = 600;
+		}
 
-    timer.textContent = `Packs dispo : ${cardCounter} | Prochain dans : ${tempsRestant}s`;
-    openPack.disabled = cardCounter === 0;
-  }, 1000);
+		timer.textContent = `Packs dispo : ${cardCounter} | Prochain dans : ${tempsRestant}s`;
+		openPack.disabled = cardCounter === 0;
+	}, 1000);
 }
 
 const backImg = {
-  common: "../assets/img/back-common.png",
-  uncommon: "../assets/img/back-uncommon.png",
-  rare: "../assets/img/back-rare.png",
-  epic: "../assets/img/back-epic.png",
-  legendary: "../assets/img/back-legendary.png",
+	common: "./assets/img/back-common.png",
+	uncommon: "./assets/img/back-uncommon.png",
+	rare: "./assets/img/back-rare.png",
+	epic: "./assets/img/back-epic.png",
+	legendary: "./assets/img/back-legendary.png",
 };
 
 let packCards = [];
 
 const rollRarity = () => {
-  const random = Math.random();
+	const random = Math.random();
 
-  if (random < 0.02) return "legendary"; // 2%
-  if (random < 0.07) return "epic"; // 5%
-  if (random < 0.2) return "rare"; // 13%
-  if (random < 0.45) return "uncommon"; // 25%
-  return "common"; // 55%
+	if (random < 0.02) return "legendary"; // 2%
+	if (random < 0.07) return "epic"; // 5%
+	if (random < 0.2) return "rare"; // 13%
+	if (random < 0.45) return "uncommon"; // 25%
+	return "common"; // 55%
 };
 
 const rollComponentFromRarity = (rarity) => {
-  const rarityDictionary = wimingComponents[rarity];
-  const componentNames = Object.keys(rarityDictionary);
-  const chosenName =
-    componentNames[Math.floor(Math.random() * componentNames.length)];
+	const rarityDictionary = wimingComponents[rarity];
+	const componentNames = Object.keys(rarityDictionary);
+	const chosenName =
+		componentNames[Math.floor(Math.random() * componentNames.length)];
 
-  const stats = rarityDictionary[chosenName];
+	const stats = rarityDictionary[chosenName];
 
-  return {
-    rarity,
-    name: chosenName,
-    atk: stats[0],
-    dfs: stats[1],
-    description: stats[2],
-    image: stats[3],
-  };
+	return {
+		rarity,
+		name: chosenName,
+		atk: stats[0],
+		dfs: stats[1],
+		description: stats[2],
+		image: stats[3],
+	};
 };
 
 const afficherInventaire = () => {
-  if (!inventoryZone) return;
+	if (!inventoryZone) return;
 
-  const mycards = JSON.parse(localStorage.getItem("mycards")) || [];
-  inventoryZone.innerHTML = "";
+	const mycards = JSON.parse(localStorage.getItem("mycards")) || [];
+	inventoryZone.innerHTML = "";
 
-  const groupedCards = {};
+	const groupedCards = {};
 
-  mycards.forEach((card) => {
-    const key = `${card.rarity}-${card.name}`;
+	mycards.forEach((card) => {
+		const key = `${card.rarity}-${card.name}`;
 
-    if (groupedCards[key]) {
-      groupedCards[key].count++;
-    } else {
-      groupedCards[key] = { ...card, count: 1 };
-    }
-  });
+		if (groupedCards[key]) {
+			groupedCards[key].count++;
+		} else {
+			groupedCards[key] = { ...card, count: 1 };
+		}
+	});
 
-  Object.values(groupedCards).forEach((card) => {
-    const countBadge =
-      card.count > 1 ? `<div class="card-count">x${card.count}</div>` : "";
+	Object.values(groupedCards).forEach((card) => {
+		const countBadge =
+			card.count > 1 ? `<div class="card-count">x${card.count}</div>` : "";
 
-    inventoryZone.innerHTML += `
+		inventoryZone.innerHTML += `
       <div class="card ${card.rarity}">
         <div class="card-badge">
           <span>${card.rarity[0].toUpperCase()}</span>
@@ -123,79 +123,79 @@ const afficherInventaire = () => {
         ${countBadge}
       </div>
     `;
-  });
+	});
 };
 
 if (pack) {
-  pack.addEventListener("click", () => {
-    homeSection.classList.remove("active");
-    homeSection.classList.add("hidden");
+	pack.addEventListener("click", () => {
+		homeSection.classList.remove("active");
+		homeSection.classList.add("hidden");
 
-    header.classList.remove("active");
-    header.classList.add("hidden");
+		header.classList.remove("active");
+		header.classList.add("hidden");
 
-    proba.classList.remove("active");
-    proba.classList.add("hidden");
+		proba.classList.remove("active");
+		proba.classList.add("hidden");
 
-    stats.classList.remove("active");
-    stats.classList.add("hidden");
+		stats.classList.remove("active");
+		stats.classList.add("hidden");
 
-    packDelay.classList.remove("active");
-    packDelay.classList.add("hidden");
+		packDelay.classList.remove("active");
+		packDelay.classList.add("hidden");
 
-    cardCounter--;
-    localStorage.setItem("cardCounter", cardCounter);
-    openPack.disabled = cardCounter === 0;
+		cardCounter--;
+		localStorage.setItem("cardCounter", cardCounter);
+		openPack.disabled = cardCounter === 0;
 
-    packSection.classList.remove("hidden");
-    packSection.classList.add("active");
+		packSection.classList.remove("hidden");
+		packSection.classList.add("active");
 
-    packCards = [];
+		packCards = [];
 
-    backCards.forEach((backCard) => {
-      const rarity = rollRarity();
+		backCards.forEach((backCard) => {
+			const rarity = rollRarity();
 
-      backCard.src = backImg[rarity];
-      backCard.dataset.rarity = rarity;
-    });
-  });
+			backCard.src = backImg[rarity];
+			backCard.dataset.rarity = rarity;
+		});
+	});
 }
 
 backCards.forEach((backCard, index) => {
-  backCard.addEventListener("click", () => {
-    const rarity = backCard.dataset.rarity;
-    const result = rollComponentFromRarity(rarity);
-    const card = cards[index];
+	backCard.addEventListener("click", () => {
+		const rarity = backCard.dataset.rarity;
+		const result = rollComponentFromRarity(rarity);
+		const card = cards[index];
 
-    packCards.push(result);
+		packCards.push(result);
 
-    card.classList.add(rarity);
+		card.classList.add(rarity);
 
-    card.querySelector(".card-title").textContent = result.name;
-    card.querySelector(".card-p").textContent = result.description;
-    card.querySelector(".card-stats-atk span").textContent = `${result.atk}`;
-    card.querySelector(".card-stats-dfs span").textContent = `${result.dfs}`;
-    card.querySelector(".card-img").innerHTML =
-      `<img src="${result.image}" alt="${result.name}">`;
+		card.querySelector(".card-title").textContent = result.name;
+		card.querySelector(".card-p").textContent = result.description;
+		card.querySelector(".card-stats-atk span").textContent = `${result.atk}`;
+		card.querySelector(".card-stats-dfs span").textContent = `${result.dfs}`;
+		card.querySelector(".card-img").innerHTML =
+			`<img src="${result.image}" alt="${result.name}">`;
 
-    backCard.classList.remove("active");
-    backCard.classList.add("hidden");
+		backCard.classList.remove("active");
+		backCard.classList.add("hidden");
 
-    card.classList.remove("hidden");
-    card.classList.add("active");
-  });
+		card.classList.remove("hidden");
+		card.classList.add("active");
+	});
 });
 
 if (saveCards) {
-  saveCards.addEventListener("click", () => {
-    const inventory = JSON.parse(localStorage.getItem("mycards")) || [];
-    inventory.push(...packCards);
-    localStorage.setItem("mycards", JSON.stringify(inventory));
-    window.location.reload();
+	saveCards.addEventListener("click", () => {
+		const inventory = JSON.parse(localStorage.getItem("mycards")) || [];
+		inventory.push(...packCards);
+		localStorage.setItem("mycards", JSON.stringify(inventory));
+		window.location.reload();
 
-    packCards = [];
-    afficherInventaire();
-  });
+		packCards = [];
+		afficherInventaire();
+	});
 }
 
 afficherInventaire();
@@ -204,37 +204,37 @@ const progressCircle = document.querySelector(".progress-circle");
 const completionPercent = document.querySelector(".completion-percent");
 
 if (stats) {
-  const mycards = JSON.parse(localStorage.getItem("mycards")) || [];
-  const cartesUniques = new Set(mycards.map((c) => `${c.rarity}-${c.name}`));
-  const nbSauvegardees = cartesUniques.size;
+	const mycards = JSON.parse(localStorage.getItem("mycards")) || [];
+	const cartesUniques = new Set(mycards.map((c) => `${c.rarity}-${c.name}`));
+	const nbSauvegardees = cartesUniques.size;
 
-  localStorage.setItem("nbSauvegardees", nbSauvegardees);
+	localStorage.setItem("nbSauvegardees", nbSauvegardees);
 
-  let totalCartes = 0;
-  for (const rarityDict of Object.values(wimingComponents)) {
-    totalCartes += Object.keys(rarityDict).length;
-  }
+	let totalCartes = 0;
+	for (const rarityDict of Object.values(wimingComponents)) {
+		totalCartes += Object.keys(rarityDict).length;
+	}
 
-  statsCards.textContent = `${nbSauvegardees} / ${totalCartes} cartes`;
+	statsCards.textContent = `${nbSauvegardees} / ${totalCartes} cartes`;
 
-  const pourcentage =
-    totalCartes > 0 ? Math.round((nbSauvegardees / totalCartes) * 100) : 0;
+	const pourcentage =
+		totalCartes > 0 ? Math.round((nbSauvegardees / totalCartes) * 100) : 0;
 
-  if (completionPercent) {
-    completionPercent.textContent = `${pourcentage}%`;
-  }
-  if (progressCircle) {
-    progressCircle.style.setProperty("--progress", pourcentage);
-  }
+	if (completionPercent) {
+		completionPercent.textContent = `${pourcentage}%`;
+	}
+	if (progressCircle) {
+		progressCircle.style.setProperty("--progress", pourcentage);
+	}
 }
 
 easterEgg.addEventListener("click", (event) => {
-  easterEggClicks++;
-  console.log(easterEggClicks);
-  if (easterEggClicks === 10) {
-    easterEggmsg.classList.remove("hidden");
-    easterEggmsg.classList.add("active");
-    cardCounter++;
-    localStorage.setItem("cardCounter", cardCounter);
-  }
+	easterEggClicks++;
+	console.log(easterEggClicks);
+	if (easterEggClicks === 10) {
+		easterEggmsg.classList.remove("hidden");
+		easterEggmsg.classList.add("active");
+		cardCounter++;
+		localStorage.setItem("cardCounter", cardCounter);
+	}
 });
