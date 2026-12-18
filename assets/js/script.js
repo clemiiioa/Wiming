@@ -32,7 +32,7 @@ if (timer && openPack) {
       cardCounter++;
       localStorage.setItem("cardCounter", cardCounter);
       console.log("Packs disponibles :", cardCounter);
-      tempsRestant = 120;
+      tempsRestant = 600;
     }
 
     timer.textContent = `Packs dispo : ${cardCounter} | Prochain dans : ${tempsRestant}s`;
