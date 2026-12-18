@@ -842,7 +842,7 @@ export const wimingComponents = {
 			5350,
 			4850,
 			"Sortie : T2 2023 | Techno : Zen 4 + 3D V-Cache (5 nm, 8 cœurs / 16 threads) | Perf : Référence absolue du gaming sur AM5.",
-			"assets/img/composants/rare/images.jpgAMD Ryzen 7 7800X3D.jpg",
+			"assets/img/composants/rare/AMD Ryzen 7 7800X3D.jpg",
 		],
 		"NVIDIA GeForce RTX 4070": [
 			5500,
